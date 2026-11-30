@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Sections 1–4 approved, plus the economy (9) and story premise (12); other sections TBD |
-| **Version** | 1.3 |
+| **Status** | Sections 1–5 approved, plus the economy (9) and story premise (12); other sections TBD |
+| **Version** | 1.4 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -407,40 +407,68 @@ No separate endless or versus mode (see anti-goals).
 
 ## 5. Player character
 
+✅ Approved 30 Nov 2026. All numbers are **starting values for the movement prototype**, to be tuned by feel and then written back here.
+
 | Field | Answer |
 |---|---|
-| Name / identity | TBD |
-| Fantasy / role | TBD |
-| Personality | TBD |
-| Visual description | TBD |
-| Size and scale | TBD (sets level metrics: jump height, corridor width, camera distance) |
+| Name / identity | **The Cook**: an ordinary human working off a debt to the Golden Goose. Unnamed, so players can see themselves in the role, and in co-op every player is "a cook". |
+| Fantasy / role | The underdog: the smallest person in the inn, keeping colossal giants fed and moving faster than anything else in the building. |
+| Personality | Silent (first person). Personality comes through the hands: gripping, straining, a thumbs-up to a teammate. |
+| Visual description | A human in a patched work shirt and an oversized, much-mended apron. Only the hands and forearms are seen in first person: bandaged knuckles, rolled sleeves, and the **grapple** on one wrist, a kitchen meat hook on a rope wound around a small crank. Co-op players see each other in full, told apart by hats and aprons. |
+| Size and scale | **Human: about 1.75 m tall. The giants and their world are about 15 times bigger.** That makes a giant about 26 m tall, a dining table top about 11 m off the floor, a tomato about 1.2 m across (boulder-sized) and a slice of sourdough about 4.5 m long (car-sized), which matches the pitch. Every level is built from these numbers. |
 
 ### 5.1 Movement
 
 *Guide: write down the real numbers once they're tuned in the prototype, since levels are built around them.*
 
-| Property | Value |
-|---|---|
-| Walk / run speed | TBD m/s |
-| Acceleration / deceleration | TBD |
-| Jump height / distance | TBD m |
-| Air control | TBD |
-| Other movement (dash, climb, swim, glide…) | TBD |
+Movement is pillar 4: it must feel fast, responsive and fun to chain. The numbers below are a starting point.
+
+| Property | Starting value | Notes |
+|---|---|---|
+| Run speed | 7 m/s | Default ground speed, empty-handed |
+| Sprint speed | 10 m/s | Toggle, or always on with auto-sprint |
+| Acceleration / deceleration | Full speed in about 0.15 s; stop in about 0.1 s | Snappy on the ground; momentum is kept in the air and while sliding |
+| Slide | Starts at about 13 m/s, slows over about 1 s | Faster downhill. Lard (shift boost) and the waxed-boots upgrade make slides longer and faster. |
+| Slide-hop | Jumping out of a slide keeps its speed | The key skill move for keeping momentum |
+| Jump height | About 1.5 m | Clears a fallen tomato (1.2 m) |
+| Double jump | About +1.2 m, can change direction | One per airtime, refreshed on landing, wall-running or grappling |
+| Air control | Medium: steer in the air without stopping dead | Tune to feel close to Titanfall 2 |
+| Wall-run | Up to about 1.8 s at about 11 m/s, with slight downward drift | Starts automatically when jumping along a wall at speed |
+| Grapple | Range about 35 m; reels in at about 20 m/s; swing when released at the right moment | Reaches a giant's tabletop (11 m up) from across a room. No cooldown. The longer-hook and quick-reel upgrades raise range and speed. |
+| Forgiveness | About 0.1 s coyote time (jump just after leaving a ledge); about 0.1 s jump buffer | Makes fast movement feel fair |
+
+**Weight** (from 4.1):
+
+| Carrying | Speed | Moves allowed |
+|---|---|---|
+| Nothing | Full | Everything |
+| Small item | Full | Everything; throw mid-move |
+| Heavy item, alone | About 2.5 m/s walk | Walk only; slides on slopes and greased floors. The strong-grip upgrade makes it faster. |
+| Heavy item, with teammates | About 4 m/s | Ground only |
 
 ### 5.2 Camera
 
 | Property | Value |
 |---|---|
-| Camera type | TBD (follow, fixed, free-look, lock-on) |
-| Distance / field of view | TBD (FOV slider? see Accessibility) |
-| Collision handling | TBD (how the camera avoids walls) |
-| Player control | TBD (right stick / mouse, sensitivity, invert options) |
+| Camera type | First person, eye height about 1.6 m. The hands and grapple are drawn separately, so they never clip into walls or giant food. |
+| Field of view | Default 90° horizontal, slider from 70° to 120° (see [Accessibility](#16-accessibility)). A small FOV widening at high speed adds a sense of speed, and can be turned off. |
+| Movement feel | Slight camera tilt during wall-runs, small landing dip, light head-bob. Each one can be turned off (comfort settings). |
+| Collision handling | Not needed in first person. The camera stays in the cook's head, and a small near clipping distance stops walls cutting into view. |
+| Player control | Mouse: raw input, adjustable sensitivity. Gamepad: separate sensitivity, a response curve and an option to aim faster at the edge of the stick. Invert Y for both. Optional gamepad aim assist that gently pulls toward grapple points. Steam Deck: gyro aiming through Steam Input. |
 
 ### 5.3 Health, stats and states
 
+There is **no health bar**. The cook can't be hurt; the only danger is being grabbed by a hungry giant (4.6).
+
 | Stat / state | Range / values | Notes |
 |---|---|---|
-| TBD | | |
+| Free | Full movement | Default state |
+| Carrying (small) | Full movement | One small item at a time |
+| Hauling (heavy) | Slow walk, ground only | Ends when the item is let go of |
+| Team-hauling | Faster walk, ground only | Two or more cooks gripping the same heavy item |
+| Greased | Faster, longer slides | For the rest of the shift, after a lard run |
+| Grabbed | Out of play for about 10 s | The giant dangles the cook, who then drops back into the kitchen through a chute. In co-op, the cook watches teammates while out. |
+| Upgrades | Permanent changes to grapple range, reel speed, slide, grip and contraptions | Bought from the Goose (9.1). They change the starting values above. |
 
 ---
 
@@ -1004,6 +1032,8 @@ TBD
 | 30 Nov 2026 | The Golden Goose's lines are direct (no snark); her personality will be explored during development | Zach |
 | 30 Nov 2026 | Lore: the cook works for the Golden Goose to pay off a debt. Money pays the debt or buys her upgrades; debt payments open new areas; paying it all off wins freedom and ends the campaign; in co-op every cook gets full pay. | Zach. Gives the campaign a goal and a spend-or-pay decision. |
 | 30 Nov 2026 | Co-op changed: the group works toward a unique group debt for that run (its own debt, shared purse and progress), replacing full pay for each cook | Zach |
+| 30 Nov 2026 | Player character: the Cook, unnamed and silent; the giants' world is about 15 times human scale (human 1.75 m, giant about 26 m) | Matches the pitch (boulder-sized tomato, car-sized bread) and gives level design one set of numbers |
+| 30 Nov 2026 | Movement and camera starting values (run 7 m/s, sprint 10 m/s, slide 13 m/s, grapple 35 m, FOV 90°, slider 70–120°); no health bar, only grabs | Starting point for the movement prototype; tuned values replace them |
 
 ---
 
@@ -1019,6 +1049,7 @@ TBD
 | 1.1 | 30 Nov 2026 | Section 2 approved: high concept, ranked experience goals (MDA), experience goal sentence, anti-goals |
 | 1.2 | 30 Nov 2026 | Section 3 approved: player profile, six comparable games with Steam data, market positioning, expected price range, draft Steam tags |
 | 1.3 | 30 Nov 2026 | Section 4 approved: Titanfall-style movement and grappling hook, lard-run shift boosts, the Golden Goose as boss with a magic chalkboard, a giant-scale inn with a restaurant, and the debt (pay or upgrade, payments open areas, freedom ending, group debt per co-op run). Pillar 4 added, pillar 2 reworded; Sections 9 and 12 partly filled in. |
+| 1.4 | 30 Nov 2026 | Section 5 approved: the Cook (unnamed, silent, meat-hook grapple), 15× giant scale, starting movement values, first-person camera and comfort options, states with no health bar |
 
 ---
 
