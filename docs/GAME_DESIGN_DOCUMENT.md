@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Sections 1–7 approved, plus the economy (9) and story premise (12); other sections TBD |
-| **Version** | 1.6 |
+| **Status** | All sections approved (30 Nov 2026); open questions in 21.1 |
+| **Version** | 2.0 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -669,15 +669,35 @@ No collectibles at launch: no grinding, and the shifts stay focused on cooking. 
 
 ## 8. Enemies, obstacles and challenges
 
+✅ Approved 30 Nov 2026.
+
+There are no enemies to fight (anti-goal). The challenges are **hungry giants, the inn itself, and the cooks' own mess**. Each area adds one new challenge (4.8).
+
 | Name | Type (enemy / hazard / puzzle) | Behaviour | Threat | Counter / weakness | First appears |
 |---|---|---|---|---|---|
-| TBD | | | | | |
+| Hungry giant | Threat (AI) | Hunger rises; at its peak it chases a cook around the inn (7.2) | Grabs a cook (3 grabs fail the shift) | Serve on time; parkour away; serve food to its platter to end a chase | Kitchen, shift 1 (chases from shift 2) |
+| Spilled and rejected food | Hazard / terrain | A dropped or spat-out dish settles and becomes a static obstacle (7.3) | Blocks routes and contraptions | Jump on it, wall-run along it, route around it | Kitchen, shift 1 |
+| Hearth flare | Hazard | Partway through a shift, the hearth roars: food left in too long burns, and flames block a route for a few seconds | Burnt dishes and a blocked path | Watch the hearth; the Goose warns before a flare | Kitchen, shift 3 |
+| Guillotine blade | Hazard | The blade drops when anyone pulls the lever | Knocks a cook back (no damage) and loses time | Stay clear when a teammate pulls; ping before you pull | Kitchen, shift 1 |
+| Greased floors | Double-edged | After a lard run, every floor is slippery | Fast slides, but harder stops and runaway heavy ingredients | Plan routes; use the slide | Kitchen, shift 2 (lard run) |
+| Rolling barrels | Hazard | Barrels roll down the cellar ramps when knocked loose | Knock cooks and ingredients off routes | Jump or slide under; time the gaps | Cellar and larder |
+| Darkness | Hazard | The cellar is lit only by lanterns that cooks carry or light | Hard to find ingredients and grapple points | Light lanterns (activate); ping what you find | Cellar and larder |
+| Stomping feet | Hazard | In the restaurant, waiting giants tap and shift their feet under the tables | Knock cooks back; block paths | Read their rhythm; grapple over | Restaurant |
+| Sleeping guests | Puzzle | On the guest floors, noise (dropped food, slammed doors) wakes sleeping giants, who get hungry at once | Extra hungry giants | Move quietly; don't drop food in corridors | Guest floors |
+| Smoke and wind | Hazard | On the rooftop, smoke hides routes and gusts push cooks mid-air and swing the grapple | Missed jumps and grapples | Grapple in the lulls; follow pings | Rooftop smokehouse |
+| The inn cat *(could-have)* | Threat (AI) | A giant cat that chases anything that moves fast | Knocks over food; chases cooks | Stand still, or toss it a sausage | Later areas, if time allows |
 
 ### 8.1 Bosses / set pieces (if any)
 
+No bosses to fight. Each area ends with a **set-piece shift**: a bigger, scripted shift that tests everything the area taught.
+
 | Name | Phases | Mechanic it tests | Location |
 |---|---|---|---|
-| TBD | | | |
+| The supper rush | Three giants arrive one after another; the hearth flares at the end | Juggling orders, the guillotine and hearth, the lard run | Kitchen (last shift) |
+| The barrel avalanche | The cellar floods with rolling barrels while orders run from the dark | Routes in the dark, dodging barrels | Cellar and larder (last shift) |
+| The banquet | One long table of giants; dishes pass along it and every seat wants something different | Throwing, team-hauling, chases across tables | Restaurant (last shift) |
+| The night order | Room service to every floor at once, with sleeping guests in between | Grapple routes up stairwells and through rafters, moving quietly | Guest floors (last shift) |
+| The last feast | The Goose's grandest feast for the most important giant guest, on the rooftop in the wind. Ends with paying the last coin | Everything | Rooftop smokehouse (final shift) |
 
 ---
 
@@ -735,79 +755,131 @@ Balance rules:
 
 *Guide: ✅ Steam achievements are a launch feature. Mix progress achievements (finish chapter 1), skill achievements (no-damage boss) and discovery achievements (find the secret). Aim for most players to unlock some, and few to unlock all.*
 
+✅ Approved 30 Nov 2026. 24 achievements, from the goals in 4.5. API names go in Steamworks and are unlocked through `SteamManager.unlock_achievement()`.
+
 | Achievement | Condition | Type (progress / skill / discovery / fun) |
 |---|---|---|
-| TBD | | |
+| First Shift | Finish the first shift | Progress |
+| Down Payment | Make the first debt payment | Progress |
+| Cellar Door | Open the cellar and larder | Progress |
+| Front of House | Open the restaurant | Progress |
+| Room Service | Open the guest floors | Progress |
+| Up on the Roof | Open the rooftop smokehouse | Progress |
+| Free at Last | Pay the last coin of the debt | Progress |
+| Gold Standard | 3 stars on every shift | Skill |
+| Fully Equipped | Buy every upgrade | Progress |
+| Fast Food | Serve a giant within 10 seconds of its order | Skill |
+| Untouchable | Finish a shift with no grabs | Skill |
+| Floor Is Lava | Cross the restaurant without touching the floor | Skill |
+| Close Shave | Escape 3 grabs in a single chase | Skill |
+| Decoy | In co-op, lead a giant on a chase while a teammate serves its order | Fun |
+| Special Delivery | Throw a dish onto a platter while grappling | Skill |
+| Air Mail | Launch a dish across the kitchen by catapult onto a platter | Fun |
+| Greased Lightning | Slide for 50 m in one go on a greased floor | Skill |
+| Heave Ho | Team-haul a heavy ingredient with 4 cooks | Fun |
+| Burnt Offering | Serve a burnt dish | Fun |
+| On the Menu | Get grabbed by a giant | Fun |
+| Hush | Finish a guest-floor shift without waking a sleeping guest | Skill |
+| Clean Sweep | Finish a shift with no mistakes | Skill |
+| Snappy Dresser | Buy a hat and an apron | Progress |
+| Busy Hands | Serve 1,000 dishes | Progress |
 
 ---
 
 ## 10. Controls
+
+✅ Approved 30 Nov 2026. Bindings get tested in the movement prototype.
 
 *Guide: ✅ every action must work on a gamepad and on the Steam Deck (a Verified requirement). Names in the **Action** column become the Input Map action names (`snake_case` verbs). Keep all bindings remappable.*
 
 | Action | Input Map name | Keyboard / mouse | Gamepad (Xbox layout) | Steam Deck notes |
 |---|---|---|---|---|
 | Move | `move_forward` / `move_back` / `move_left` / `move_right` | WASD | Left stick | |
-| Camera | `look_*` | Mouse | Right stick | Gyro aiming option via Steam Input? |
-| TBD | | | | |
+| Camera | `look_up` / `look_down` / `look_left` / `look_right` | Mouse | Right stick | Gyro aiming through Steam Input (optional, on while the right pad is touched) |
+| Sprint | `sprint` | Left Shift | Left stick click | Auto-sprint recommended on the Deck |
+| Slide | `slide` | Left Ctrl or C | B | Also on a back grip (L4) |
+| Jump / double jump | `jump` | Space | A | |
+| Grapple | `grapple` | Right mouse (hold) | Left trigger (hold) | |
+| Grab | `grab` | Left mouse (hold) | Right trigger (hold) | Optional toggle-grab |
+| Throw | `throw` | Q (hold to charge) | Right bumper (hold to charge) | |
+| Activate | `activate` | E | X | |
+| Ping | `ping` | Middle mouse or Z | Left bumper | Also on a back grip (R4) |
 | Pause | `pause` | Esc | Start / Menu | |
 | Debug overlay (dev only) | ✅ `toggle_debug_overlay` | F3 | View / Back | Debug builds only |
+
+Why this layout: the triggers hold the two "constant" hand actions (grapple on the left hand, grab on the right), the face buttons follow movement-shooter habits (A jump, B slide), and the thumb never leaves the right stick while grappling.
 
 ### 10.1 Control principles
 
 - ✅ Every action is reachable on a gamepad alone. No mouse-only interactions.
 - ✅ On-screen prompts switch between keyboard and gamepad icons to match the last input used (Steam Input glyphs).
-- TBD: hold vs toggle options, aim assist, vibration.
+- ✅ Every binding can be remapped, for keyboard and gamepad separately.
+- ✅ Hold or toggle: sprint (toggle by default, or auto-sprint), grab (hold by default, or toggle) and grapple (hold by default, or toggle).
+- ✅ Aim assist: optional, gamepad only, a gentle pull toward grapple points (5.2). Never toward giants.
+- ✅ Vibration: on by default, with a strength slider. Used for heavy hauling, landings, the grapple catching, and a giant's footsteps getting closer during a chase.
 
 ---
 
 ## 11. World and level design
 
+✅ Approved 30 Nov 2026. Numbers are starting values from 5.1.
+
 ### 11.1 Setting
 
 | Field | Answer |
 |---|---|
-| Where and when | TBD |
-| World rules | TBD (anything unusual about physics, magic, technology…) |
-| Mood | TBD |
+| Where and when | **The Golden Goose's inn**, a giant-scale inn with a restaurant inside it, at a crossroads in a timeless fairy-tale land of giants. Areas: kitchen → cellar and larder → restaurant → guest floors → rooftop smokehouse. |
+| World rules | Everything belongs to the giants and is **about 15 times human scale** (5). The cook is the only human in the inn. Magic is quiet and practical: the Goose's chalkboard that appears in several places at once, a goose who lays gold. No combat, no blood. |
+| Mood | Warm and threatening at once: firelight, steam and the smell of food, with huge shadows moving over the walls. Gallows humour, never horror (anti-goal). |
 
 ### 11.2 World structure
 
-*Guide: linear levels, hub with levels, interconnected world, procedural runs, open areas… The structure drives scope, loading and save design.*
-
-TBD
+**A hub with level-based shifts.** The hub is the Goose's perch at the inn door, with the **inn map**: the cooks pick a shift, pay the debt and buy upgrades there (4.3). Each shift is a separate, hand-built level in one area of the inn. Areas open in order with debt payments (9.1). No open world and no procedural levels (anti-goals). In co-op, the hub doubles as the lobby. Every shift loads on its own, so each load stays under 10 s.
 
 ### 11.3 Level list
 
 *Guide: plan the vertical slice level first, then the demo levels. Content counts here feed the scope estimate in Section 19.*
 
+Draft scope: **5 areas, 22 shifts** (about 15–20 minutes of play per shift including retries and the hub, which fits the 5–7 hour campaign).
+
 | # | Level / area | Theme | New mechanic introduced | Est. play time | In demo? | Notes |
 |---|---|---|---|---|---|---|
-| 1 | TBD | | | | | |
-| VS | **Vertical slice level** (due 31 May 2027) | | | | | Store page screenshots and trailer source |
+| 1–5 | Kitchen | Stone kitchen, hearth and chopping boards | Shift 1: movement, grab, guillotine. Shift 2: hearth, lard run, first chase. Shift 3: hearth flare, two giants. Shift 4: two-part dishes. Shift 5: set piece, the supper rush | About 1 h | ✅ Shifts 1–3 | Also the tutorial (4.7) |
+| 6–9 | Cellar and larder | Dark vaults, barrels, hanging hams | Darkness and lanterns, rolling barrels, the catapult | About 1 h | – | |
+| 10–14 | Restaurant | Giant tables, chandeliers, a long hall | Stomping feet, throwing across tables, team-hauling under pressure | About 1.5 h | – | The biggest spaces, and the best chases |
+| 15–18 | Guest floors | Stairwells, rafters, corridors, bedrooms | Room service, sleeping guests | About 1.5 h | – | The biggest movement challenge |
+| 19–22 | Rooftop smokehouse | Chimneys, smoke racks, open sky | Smoke and wind | About 1 h | – | Final shift: the last feast and freedom |
+| VS | **Vertical slice level** (due 31 May 2027): **Kitchen, shift 3** | Kitchen at final quality | Guillotine, hearth, lard run, a chase, two giants | 4–6 min | ✅ | Store page screenshots and trailer source |
 
 ### 11.4 Level design principles
 
-*Guide: rules every level follows, e.g. "teach a mechanic safely, test it, then twist it", sight lines, landmarks for navigation, pacing between action and calm.*
-
-- TBD
+- **Teach, test, twist.** Each area's first shift teaches its new idea safely, the middle shifts test it, the last shift twists it in a set piece.
+- **Two routes to everything.** A safe ground route for hauling and a fast movement route (wall-runs, grapples) for running empty-handed (pillars 1 and 4).
+- **Giant-scale landmarks.** The hearth, the Goose's chalkboards and the giants themselves are visible from anywhere, so cooks never get lost.
+- **Grapple points read at a glance.** Brass hooks, rafters and table edges share one look (13).
+- **Escape routes everywhere.** Every room has gaps too small for a giant's hand, so a chase is always survivable with skill (7.2).
+- **Short, readable shifts.** One new idea per area, and an area's rooms reuse the same inn kit (13.2).
 
 ### 11.5 Level metrics
 
 *Guide: standard sizes that come from the character and camera (Section 5). Using fixed metrics keeps levels consistent and speeds up building them.*
 
+Starting values from 5.1; they change when the movement prototype is tuned.
+
 | Metric | Value |
 |---|---|
-| Max jump height / gap | TBD |
-| Standard corridor / door width | TBD |
-| Standard wall / ledge heights | TBD |
-| Checkpoint spacing | TBD |
+| Max jump height / gap | Jump 1.5 m; with double jump about 2.7 m. Gap: about 5 m running, 8 m sprinting, 12 m with a double jump, more with a slide-hop |
+| Wall-run length | Up to about 20 m (1.8 s at 11 m/s) |
+| Grapple range | 35 m |
+| Standard corridor / door width | Cook-only gaps and tunnels: 1–2 m (too small for a giant's hand, about 2.7 m). Cook routes: at least 3 m wide. Giant spaces: 15 m or more |
+| Standard wall / ledge heights | Auto-step 0.4 m · jump 1.5 m · double jump 2.7 m · giant chair seat about 7 m · table top about 11 m · anything higher needs a wall-run or the grapple |
+| Checkpoint spacing | No checkpoints: shifts are 4–6 minutes, a grabbed cook returns by the chute, and a failed shift restarts in under 5 s |
 
 ### 11.6 Pacing
 
-*Guide: sketch the intensity curve across the game (tension, release, new ideas, peaks). A rough list is fine.*
-
-TBD
+- **Within a shift:** a calm start (one order) → rising overlap → a mid-shift event (a new giant, a hearth flare) → a frantic last minute → results.
+- **Within an area:** teach → test → test harder → set piece, then a story page and a breather at the hub.
+- **Across the game:** the kitchen is small and close; the cellar is dark and tense; the restaurant is huge and loud; the guest floors are vertical and quiet; the rooftop is open and windy for the finale.
 
 ---
 
@@ -828,28 +900,47 @@ TBD
 | Character | Role | Personality | Arc |
 |---|---|---|---|
 | **The cook** (player) | Works off the debt in the Goose's kitchen. In co-op, each player is a cook. | Silent (first person) | From indebted kitchen hand to free |
-| **The Golden Goose** | Boss and owner of the inn's restaurant. Calls out orders, pays wages, takes debt payments, sells upgrades. | Direct; explored during development | TBD |
+| **The Golden Goose** | Boss and owner of the inn's restaurant. Calls out orders, pays wages, takes debt payments, sells upgrades. | Direct; explored during development | TBD, explored during development |
 | **The giants** | The customers, the timer and the threat | Hungry, menacing, impatient; each with a distinct look and appetite | – |
+
+✅ **Giant types** (approved 30 Nov 2026, about 6 for launch; each has its own hunger rate, orders and chase style in `resources/giants/`):
+
+| Giant | Look and appetite | First appears |
+|---|---|---|
+| The regular | A big, patient farmer giant; simple orders | Kitchen |
+| The glutton | Huge, always hungry; hunger rises fast | Kitchen |
+| The fussy noble | Wants two-part dishes, rejects anything burnt | Kitchen (shift 4) |
+| The twins | Two giants who order together and chase together | Restaurant |
+| The sleepy guest | Orders room service, and wakes up hungry if disturbed | Guest floors |
+| The great guest | The most important giant, for the last feast | Rooftop smokehouse |
 
 ### 12.2 Tone and writing style
 
-TBD
+✅ Approved 30 Nov 2026.
+
+- **Storybook pages** are told by a narrator, in the voice of an old fairy tale: short, a little grim, with a dry joke. About 60 words a page at most.
+- **The Goose's lines** are direct and short: about 6 words or fewer, so calls can overlap (4.2). Information first, never snark.
+- **The giants** don't speak words: grunts, stomach rumbles, chewing and table-banging.
+- **UI text** is plain and friendly. Item and upgrade names have a light storybook flavour ("Longer hook", "Waxed boots"), never jokes that hide what something does.
+- **Everything** is written to translate easily: no puns that only work in English in anything players need to understand.
 
 ---
 
 ## 13. Art direction
 
+✅ Approved 30 Nov 2026.
+
 | Field | Answer |
 |---|---|
-| Visual style | ✅ 3D, hi-res / smooth. Specific style TBD (stylised, realistic, low-poly smooth, toon-shaded…) |
-| Reference games / art | TBD (collect a moodboard in `docs/art/`) |
-| Colour palette | TBD |
-| Lighting style | ✅ Baked lighting (LightmapGI) by default, per the performance budget |
-| Character style | TBD |
-| Environment style | TBD |
-| Animation style | TBD (snappy and exaggerated vs grounded) |
-| VFX style | TBD |
-| Readability rules | TBD (e.g. player and enemies always stand out from the background, hazards share one colour) |
+| Visual style | ✅ 3D, hi-res / smooth. Storybook look: painterly textures, exaggerated proportions, candle- and fire-lit stone kitchens. |
+| Reference games / art | ✅ For mood and scale, not to copy: *Little Nightmares* (giant scale, warm light against dark), *It Takes Two* (tiny characters in a huge, readable world), *Overcooked!* (instant readability of kitchen stations), plus classic fairy-tale book illustration (Arthur Rackham, Gustave Doré) for the grim storybook feel. Collect a moodboard in `docs/art/`. |
+| Colour palette | ✅ Warm firelight ambers and oranges against cool stone blues and greys. **Gold** belongs to the Goose and her magic (chalkboards, coins, upgrades). Food is the most saturated thing on screen, so it always stands out. |
+| Lighting style | ✅ Baked lighting (LightmapGI) by default, per the performance budget. Fire and candle light give each area its mood, with a few real-time lights (the hearth, lanterns) inside the shadow budget. |
+| Character style | ✅ The cook: rounded, slightly oversized hands with bandages and the meat-hook grapple. Giants: exaggerated, lumpy, storybook-ugly but never gory, with big expressive faces and hands. The Goose: elegant, gleaming gold, the one polished thing in the inn. |
+| Environment style | ✅ Rough stone, old timber, iron and copper. Hand-made, worn and slightly crooked. Each area reuses one inn kit with its own dressing and lighting. |
+| Animation style | ✅ The cook's hands are snappy and exaggerated (gripping, straining, waving). Giants are heavy and slow to start, then fast and sudden when they grab, so every wind-up reads. |
+| VFX style | ✅ Painterly and chunky: flour puffs, steam, sparks, chalk dust, splats of food (never blood), speed lines at full sprint. |
+| Readability rules | ✅ Food is the most saturated colour; grapple points share one look (brass hooks and rings); interactive parts of contraptions (levers, cranks) are gold-trimmed; hazards glow red-orange; a giant's grab casts a clear shadow on the floor before it lands. |
 
 ### 13.1 Technical art constraints (✅ from the performance budget)
 
@@ -864,43 +955,52 @@ TBD
 
 ### 13.2 Art asset list
 
+✅ Approved 30 Nov 2026. Estimates for the 22-shift scope (11.3).
+
 | Category | Count (est.) | Notes |
 |---|---|---|
-| Characters | TBD | |
-| Enemies | TBD | |
-| Environment sets / kits | TBD | |
-| Props | TBD | |
-| VFX | TBD | |
-| UI art | TBD | |
+| Characters | 2 + cosmetics | The cook (first-person arms and a full body for co-op), the Golden Goose; about 8 hats and 8 aprons |
+| Enemies | 6 giant types | Shared skeleton and animation set, different bodies and faces (12.1) |
+| Environment sets / kits | 1 inn kit + 5 area dressings | Walls, floors, beams, stairs, doors at giant scale |
+| Props | About 60–80 | Furniture, barrels, lanterns, crockery, plus about 15 ingredients with prepared versions and about 8 contraptions |
+| VFX | About 25 | Steam, fire, flour, splats, sparks, chalk, speed lines, the lard splash |
+| UI art | About 30 screens and icons | Menus, HUD, inn map, storybook page frames, controller glyphs from Steam Input |
+| Storybook pages | About 7 illustrations | Opening, one per area, ending |
 | Steam store art | ✅ 8 capsule / library images, 5+ screenshots, trailer | See the Steam store art task on the board |
 
 ---
 
 ## 14. Audio
 
+✅ Approved 30 Nov 2026.
+
 | Field | Answer |
 |---|---|
-| Music style | TBD |
-| Music behaviour | TBD (looping per level, adaptive to action, silence as a tool) |
-| Sound effect style | TBD (realistic, cartoony, synthetic) |
-| Voice | TBD (none, barks / grunts, full voice acting) |
-| Audio feedback rules | TBD (every player action and hit has a sound; important events are audible without visuals) |
-| Buses | Master, Music, SFX, UI (see the audio bus layout task) |
+| Music style | ✅ Dark fairy-tale folk: fiddle, accordion, plucked strings and woodwinds for the cook's bustle, with tuba, low brass and big drums for the giants. Playful but with a shadow, like a fable. |
+| Music behaviour | ✅ **Adaptive.** Each area has one theme with intensity layers that rise as orders overlap and hunger grows. A chase switches to a faster chase layer, and serving the giant brings it back down. The hub and results screen are calm. Short silence before a grab lands. |
+| Sound effect style | ✅ Weighty and cartoony: heavy thuds and scrapes for giant food, comic squelches and splats, a satisfying metal clank for the grapple hook. Giant sounds are low, loud and close. |
+| Voice | ✅ The Golden Goose: expressive honks and gibberish with subtitles (4.2). The cook: effort grunts and breaths only. Giants: grunts, rumbling stomachs, chewing, no words. |
+| Audio feedback rules | ✅ Every player action has a sound. Important events are audible without visuals and visible without sound: a new order (the Goose and the chalkboard), hunger stages (the giant's stomach and its body), a chase (footsteps getting louder, and a direction indicator) and a grab wind-up (a whoosh and a shadow). |
+| Buses | ✅ Master, Music, SFX, UI (in `default_bus_layout.tres`) |
 | Formats | ✅ Streamed OGG for music, WAV for short sound effects |
 
 ### 14.1 Audio asset list
 
+✅ Approved 30 Nov 2026. Estimates for the 22-shift scope (11.3).
+
 | Category | Count (est.) | Notes |
 |---|---|---|
-| Music tracks | TBD | |
-| Player SFX | TBD | |
-| Enemy / world SFX | TBD | |
-| UI SFX | TBD | |
-| Ambience | TBD | |
+| Music tracks | About 10 | Title, hub and inn map, 5 area themes (each with intensity and chase layers), results, storybook pages, ending |
+| Player SFX | About 40 | Footsteps on each surface, slide, jump, wall-run, grapple fire, catch and reel, grab, throw, landing, effort sounds |
+| Enemy / world SFX | About 80 | Giant footsteps, stomachs, chewing, grabs; contraptions; food impacts; the Goose's honks (about 30 short calls) |
+| UI SFX | About 20 | Menus, pay and tips, stars, coins into the debt |
+| Ambience | About 6 | One per area, plus the hub |
 
 ---
 
 ## 15. User interface and UX
+
+✅ Approved 30 Nov 2026.
 
 ### 15.1 Screen flow
 
@@ -910,36 +1010,67 @@ TBD
 flowchart TD
     Boot[Boot / logos] --> Title[Title screen]
     Title --> Main[Main menu]
-    Main --> Play[Gameplay]
+    Main --> Hub[The Goose's perch: inn map hub]
+    Main --> CoopRuns[Co-op runs: host a new run or continue one]
+    CoopRuns --> Hub
     Main --> Options[Options]
     Main --> Quit[Quit]
+    Hub --> Shop[Pay the debt / buy upgrades]
+    Shop --> Hub
+    Hub --> Play[Shift]
     Play --> Pause[Pause menu]
     Pause --> Play
     Pause --> Options
-    Pause --> Main
-    Play --> Results[Level complete / results: TBD]
+    Pause --> Hub
+    Play --> Results[Shift results: stars and pay]
     Results --> Play
+    Results --> Hub
+    Hub --> Story[Storybook page, when an area opens]
+    Story --> Hub
+    Hub --> Ending[Ending: freedom, after the last coin]
 ```
+
+Friends join a co-op run through a Steam invite, straight into the host's hub.
 
 ### 15.2 HUD
 
+Pillar 3 keeps the HUD small: orders live on the Goose's chalkboards and on the giants themselves, not on the screen.
+
 | Element | Shows | Always visible? | Notes |
 |---|---|---|---|
-| TBD | | | |
+| Crosshair | Where the cook is aiming; changes when a grapple point or grabbable item is in range | Yes | Small dot |
+| Shift clock | Time left in the shift | Yes | Small, in a corner, drawn like a candle burning down |
+| Grabs left | How many of the 3 grabs remain | Yes | Three small icons |
+| Pay | Money earned this shift | Yes | Pops up with "+tip" when a dish is served |
+| Chase indicator | The direction of a chasing giant | During a chase | Pulses at the screen edge; also a vibration cue |
+| Pings | Teammates' marks, through walls | When placed | Fade after a few seconds |
+| Shift boost | Greased status after a lard run | When active | Small icon |
+| Button prompts | Grab, activate and throw hints near items | Early shifts, then optional | Match the active device |
+| Order list *(accessibility)* | Every open order | Off by default | The optional on-screen order HUD (4.8, 16) |
 
 ### 15.3 Menus
 
 | Menu | Contents |
 |---|---|
-| Main menu | Continue, New game, Options, Quit (TBD) |
-| Pause | Resume, Options, Restart (TBD), Quit to menu |
-| Options | Video, Audio (per bus volume), Controls (remapping), Accessibility, Language |
+| Main menu | Continue (solo), Solo campaign, Co-op runs, Options, Quit |
+| Pause | Resume, Restart shift, Options, Back to the hub, Quit to menu. Solo pauses the game; co-op does not. |
+| Options | Video, Audio (per bus volume), Controls (remapping), Accessibility, Comfort, Language |
+| The Goose's perch (hub) | Inn map (pick a shift), Pay the debt, Upgrades, Cosmetics, the debt left, invite friends (co-op) |
+| Results | Stars, pay, tips, mistakes and grabs; Retry, Next shift, Back to the hub |
 
 ### 15.4 Onboarding and tutorial
 
 *Guide: how the game teaches each verb and mechanic. Teaching through level design usually beats text pop-ups.*
 
-TBD
+Taught by doing, in the first kitchen shifts (4.7), with short button prompts and the Goose's calls rather than text pop-ups:
+
+| Shift | Teaches |
+|---|---|
+| Kitchen 1 | Movement first, on a fun route through the kitchen (sprint, slide, jump, wall-run, grapple); then grab, haul, the guillotine and serving one giant |
+| Kitchen 2 | The hearth, the lard run, throwing, and the first chase (with a gentle giant) |
+| Kitchen 3 | Two giants at once, pinging, the hearth flare |
+
+Every prompt can be turned off. Later areas teach their one new idea the same way in their first shift.
 
 ### 15.5 UI rules (✅ from Steam Deck Verified)
 
@@ -952,19 +1083,25 @@ TBD
 
 ## 16. Accessibility
 
+✅ Approved 30 Nov 2026.
+
 *Guide: many accessibility options are cheap if planned early and expensive to add late. Mark what's in scope for launch.*
 
 | Area | Option | At launch? |
 |---|---|---|
-| Controls | Full remapping (keyboard and gamepad) | TBD |
-| Controls | Hold-to-toggle alternatives | TBD |
-| Controls | Adjustable camera sensitivity, invert axes | TBD |
-| Vision | Subtitles / captions with size options | TBD |
-| Vision | Colour-blind-safe palette or filters | TBD |
-| Vision | UI / text scaling | TBD |
-| Motion | Camera shake toggle, motion blur off, FOV slider | TBD |
-| Difficulty | Assist options (e.g. slower game speed, extra health) | TBD |
-| Audio | Separate volume per bus, visual cues for key sounds | TBD |
+| Controls | Full remapping (keyboard and gamepad) | ✅ Yes |
+| Controls | Hold-to-toggle alternatives | Yes: sprint, grab and grapple (10.1); auto-sprint |
+| Controls | Adjustable camera sensitivity, invert axes | Yes: separate mouse and gamepad sensitivity, response curves, invert Y, gyro on the Deck (5.2) |
+| Controls | Grapple aim assist | Yes (gamepad) |
+| Vision | Subtitles / captions with size options | Yes: the Goose's lines always available, plus captions for giant sounds; three sizes |
+| Vision | Colour-blind-safe palette or filters | Yes: hazards and interactive items use shape and outline as well as colour, plus colour-blind filters |
+| Vision | UI / text scaling | Yes |
+| Vision | On-screen order list | Yes (4.8) |
+| Motion | Camera shake toggle, motion blur off, FOV slider | Yes: FOV 70–120°, head-bob, wall-run tilt, landing dip, speed FOV kick and shake each off (5.2) |
+| Difficulty | Assist options (e.g. slower game speed, extra health) | Yes: slower hunger, more grabs per shift, slower chasing giants, storybook mode with no chases or grabs (4.8) |
+| Audio | Separate volume per bus, visual cues for key sounds | Yes: Master, Music, SFX, UI; the chase direction indicator and visual hunger stages (14) |
+| Audio | Mono audio | Yes |
+| Controls | One-handed play | No (could-have after launch) |
 
 ---
 
@@ -976,18 +1113,19 @@ TBD
 |---|---|
 | Engine | ✅ Godot 4.7 (GDScript, statically typed) |
 | Renderer | ✅ Forward+ (Direct3D 12 on Windows) |
-| Physics | ✅ Jolt Physics, 60 ticks/s |
-| Platforms | ✅ Windows 64-bit on Steam; Steam Deck Verified. Native Linux build TBD. |
+| Physics | ✅ Jolt Physics, 60 ticks/s, physics interpolation on |
+| Platforms | ✅ Windows 64-bit on Steam; Steam Deck Verified. Native Linux build TBD (open question 2). |
 | Minimum spec | ✅ Steam Deck (Zen 2 4c/8t, RDNA 2 8 CU, 16 GB shared, 1280×800) |
 | Performance budget | ✅ 60 FPS / 16.6 ms; worst frame under 33 ms; RAM under 4 GB; VRAM under 3 GB; loads under 10 s; install under 10 GB |
 | Resolution | ✅ 1920×1080 base, scales to any screen; exported builds start fullscreen |
-| Steam features | ✅ Achievements, Steam Cloud, Steam Input, Rich Presence (GodotSteam) |
-| Saves | ✅ `user://` only (Steam Auto-Cloud) |
-| Localization | TBD: launch languages decided by 30 April 2027 |
-| Global systems (autoloads) | ✅ `DebugOverlay`. Planned: `GameManager`, `AudioManager`, `SceneLoader` |
-| Data-driven design | Tuning values (abilities, enemies, items) in `.tres` resources under `resources/` |
-| Version control | ✅ Git + GitHub (`zdbelcher/bite-sized`); Git LFS for binary assets (planned) |
-| Technical risks | TBD (e.g. a feature that might not fit the Deck budget) |
+| Steam features | ✅ Achievements, Steam Cloud, Steam Input, Rich Presence (GodotSteam 4.24, set up) |
+| Online co-op | ✅ Steam lobbies and Steam networking through GodotSteam, with one player hosting: no dedicated servers. The host runs the shift (giants, orders, physics); each player's own movement runs on their own computer so it feels instant. Details confirmed by the netcode prototype (open question 5). |
+| Saves | ✅ `user://` only (Steam Auto-Cloud). Rules in 7.6. |
+| Localization | TBD: launch languages decided by 30 April 2027 (open question 3) |
+| Global systems (autoloads) | ✅ `SteamManager`, `DebugOverlay`. Planned: `GameManager` (shift flow), `SaveManager`, `NetworkManager` (co-op), `AudioManager`, `SceneLoader` |
+| Data-driven design | Tuning values in `.tres` resources under `resources/`: ✅ `abilities/`, `giants/`, `contraptions/`, `upgrades/`, `boosts/`, plus one resource per shift (orders, giants, timer, star thresholds) |
+| Version control | ✅ Git + GitHub (`zdbelcher/bite-sized`); Git LFS for binary assets (set up) |
+| Technical risks | ✅ (1) Syncing physics-driven ingredients and fast movement in online co-op. (2) Giants chasing through the inn: navigation for a 26 m character among cook-sized gaps. (3) Fire and candle lights within the Deck's shadow budget. (4) Shader compile stutter on first effects. (5) Number of awake physics bodies in busy shifts. Mitigations in 19.5. |
 
 ---
 
@@ -998,12 +1136,12 @@ TBD
 | Field | Answer |
 |---|---|
 | Business model | ✅ Premium, full 1.0 release (no Early Access) |
-| Price | TBD (compare with Section 3.2; decided by 25 October 2027) |
-| Launch discount | TBD |
+| Price | ✅ Recommended **$14.99**, in the middle of the approved $9.99–$19.99 range (3.2): enough for a 5–7 hour campaign, low enough for a friend group to buy 4 copies. Final decision by 25 October 2027. |
+| Launch discount | ✅ 10% for the first week (a common launch discount; Steam allows one at launch) |
 | Demo | ✅ Free demo in Steam Next Fest, October 2027. Demo content decided by 30 June 2027. |
 | Store page live | ✅ Mid-June 2027 ("Coming Soon") |
 | Launch | ✅ Week of 8 November 2027 |
-| Post-launch plans | TBD (patches, free updates, DLC, none) |
+| Post-launch plans | ✅ Bug-fix and Steam Deck patches in the first month, then one free update (for example new shifts or cosmetics) if the launch goes well. No paid DLC planned. No live service (anti-goal). |
 
 ### 18.1 Demo scope
 
@@ -1011,18 +1149,18 @@ TBD
 
 | Field | Answer |
 |---|---|
-| Content | TBD (which levels / features) |
-| Length | TBD |
-| Ending hook | TBD |
+| Content | ✅ The kitchen, shifts 1–3 (4.7). Includes all movement, the guillotine and hearth, the lard run and the first chases. Solo for sure; co-op is open question 6. |
+| Length | ✅ About 20–30 minutes; more for players chasing 3 stars |
+| Ending hook | ✅ After shift 3, the Goose takes the cook's first debt payment and unlocks the cellar door. A storybook page shows how much of the debt is left and the giants waiting below, then "Wishlist now". |
 
 ### 18.2 Marketing hooks
 
 | Field | Answer |
 |---|---|
-| Steam short description (draft) | TBD (under about 300 characters) |
-| Key art concept | TBD (the one image that sells the game: becomes the main capsule) |
-| Gif-able moments | TBD (5-second clips that show a USP: these drive social posts) |
-| Trailer beats | TBD (gameplay within the first 5 seconds, then the hook, then features, then the call to wishlist) |
+| Steam short description (draft) | ✅ Approved in Section 1: *Cook for colossal giants in a frantic first-person kitchen. Heave boulder-sized tomatoes, drag car-sized bread into the hearth and keep the feast coming, alone or with friends online. If the giants go hungry, you're on the menu.* |
+| Key art concept | ✅ A tiny cook mid-grapple, swinging past a boulder-sized tomato, while a giant's huge face and napkin loom over the kitchen and the Golden Goose watches from her perch. Firelight from below. |
+| Gif-able moments | ✅ Sliding under a giant's grabbing hand; a wall-run, grapple and throw that lands a roll on a platter mid-swing; four friends hauling a tomato down a greased floor; the guillotine dropping; a catapult launch across the restaurant; a cook dangled over a giant's mouth. |
+| Trailer beats | ✅ (1) In the first 5 seconds: first-person sprint and grapple under a giant's table. (2) The hook: "Cook for giants. Don't get eaten." (3) Features: movement, giant food and contraptions, the chase, co-op chaos. (4) The Golden Goose and the debt. (5) Wishlist call. |
 
 ---
 
@@ -1032,21 +1170,44 @@ TBD
 
 *Guide: Must = the game doesn't work without it. Should = expected, cut only in an emergency. Could = nice to have if time allows. Won't = explicitly out of scope for launch. Be honest: this list is what protects the November 2027 launch.*
 
+✅ Approved 30 Nov 2026.
+
 | Feature | Priority | Pillar | Milestone needed by |
 |---|---|---|---|
-| Core movement and camera | Must | | Vertical slice |
-| Gamepad + Steam Deck support | Must | | Vertical slice |
-| TBD | | | |
+| Core movement and camera (sprint, slide, jump, wall-run, grapple) | Must | 4 | Vertical slice |
+| Gamepad + Steam Deck support | Must | – | Vertical slice |
+| Grab, haul, throw and team-haul physics | Must | 1, 2 | Vertical slice |
+| Contraptions: guillotine and hearth | Must | 2 | Vertical slice |
+| Orders, the Golden Goose and the magic chalkboard | Must | 3 | Vertical slice |
+| Giant hunger, chase and grab | Must | 3, 4 | Vertical slice |
+| Shift flow, scoring and results | Must | 3 | Vertical slice |
+| Online co-op (2–4, Steam invites) | Must | All | Demo (prototype by Jan 2027) |
+| Hub, inn map, debt and upgrades | Must | – | Demo |
+| Save system and Steam Cloud | Must | – | Demo |
+| Comfort and accessibility options (16) | Must | – | Demo |
+| All 5 areas and 22 shifts | Must | – | Release build |
+| Lard run shift boost | Should | 4, 3 | Vertical slice |
+| More contraptions (catapult and others) | Should | 2 | Release build |
+| Steam achievements and Rich Presence | Should | – | Release build |
+| Storybook pages | Should | – | Release build |
+| Localization beyond English | Should | – | Release build (languages by Apr 2027) |
+| Cosmetics (hats and aprons) | Could | – | Release build |
+| More shift boosts | Could | 4 | Release build |
+| The inn cat, hidden recipe pages | Could | – | Release build |
+| Endless or versus modes, public matchmaking, split-screen, live service | Won't | – | Anti-goals |
 
 ### 19.2 Content scope
 
+✅ Approved 30 Nov 2026.
+
 | Content | Count at launch | In demo |
 |---|---|---|
-| Levels / areas | TBD | TBD |
-| Abilities | TBD | TBD |
-| Enemy types | TBD | TBD |
-| Bosses | TBD | TBD |
-| Music tracks | TBD | TBD |
+| Levels / areas | 5 areas, 22 shifts | 1 area (kitchen), 3 shifts |
+| Abilities | 11 player abilities (6) | All 11 |
+| Enemy types | 6 giant types | 2 (the regular and the glutton) |
+| Bosses | 5 set-piece shifts, no fights (8.1) | None (the supper rush is shift 5) |
+| Contraptions | About 8 | 2 (guillotine and hearth) |
+| Music tracks | About 10 | About 3 (title, hub, kitchen) |
 
 ### 19.3 Milestones (✅ from the release plan)
 
@@ -1071,6 +1232,7 @@ TBD
 | Core loop | Is hauling one giant ingredient through one station and serving one giant fun with grey boxes? | 31 Jan 2027 |
 | Co-op netcode | Can 2 players online carry, drop and process the same physics ingredient, and grapple and move at full speed, without glitches? | 31 Jan 2027 |
 | Scale and camera | Does first person sell the giant scale, and does it stay readable during a busy shift? | 31 Jan 2027 |
+| Giant chase | Is escaping a chasing giant fun and fair, and can a 26 m giant find its way through the inn? | 28 Feb 2027 |
 
 ### 19.5 Risks
 
@@ -1082,21 +1244,26 @@ TBD
 | First-person motion sickness, made worse by fast slide/wall-run/grapple movement | High | Medium | FOV slider, head-bob, camera-shake and motion-blur toggles from the first prototype; playtest with people prone to motion sickness |
 | Fast movement and the grappling hook make online co-op harder: players move quickly and the grapple pulls ingredients | Medium | High | Each player's client controls their own movement (normal for co-op), so it feels instant. Include the grapple and fast movement in the January netcode prototype. |
 | Movement feels merely OK, which breaks a pillar | Medium | High | Movement prototype first; tune speed, momentum and grapple feel weekly; get movement-game fans into playtests early |
+| Giant chases feel unfair or the giant gets stuck | Medium | High | Chase prototype by February 2027; clear wind-ups and escape gaps in every room (11.4); the giant reaches rather than walks where it can't fit |
+| 22 hand-built shifts and 6 giant types are a lot of content for one developer | High | High | One shared inn kit and giant skeleton; build shifts from data resources; if needed, cut to 4 areas and about 18 shifts before cutting quality |
+| Art and audio need skills or help not yet on the team | Medium | High | Decide who makes the art and audio by end of January 2027 (open question 8) |
 
 ### 19.6 Team and tools
 
 | Role | Who | Notes |
 |---|---|---|
 | Design, programming, production | Zach | With Claude Code |
-| Art | TBD | (self, contractor, asset store?) |
-| Audio / music | TBD | |
-| Playtesters | TBD | |
+| Art | TBD | (self, contractor, asset store?) Open question 8 |
+| Audio / music | TBD | Open question 8 |
+| Playtesters | Friends first, then genre fans through Steam Playtest | See 20.1 |
 
 | Tool | Use |
 |---|---|
 | Godot 4.7 | Engine |
 | GitHub + GitHub Projects | Code and task tracking ([Bite Sized board](https://github.com/users/zdbelcher/projects/1)) |
-| TBD | 3D modelling, texturing, audio… |
+| Blender (suggested) | 3D modelling, rigging and animation (free, exports `.glb`) |
+| Krita (suggested) | Painted textures, storybook pages, UI art (free) |
+| Audacity or Reaper (suggested) | Sound editing |
 
 ---
 
@@ -1106,24 +1273,32 @@ TBD
 
 | When | Who | Questions to answer |
 |---|---|---|
+| Movement prototype (Jan 2027) | Yourself + 2–3 friends, including movement-game fans | Is moving around fun on its own? Does anyone feel motion sick? |
 | Core loop prototype | Yourself + 2–3 friends | Is the core loop fun? Are the controls clear? |
+| Co-op netcode prototype | 2–4 friends online | Does carrying and hauling together work without glitches? Is it funny? |
 | Vertical slice | 5–10 genre fans | Do they understand the USP? Would they wishlist it? |
 | Demo (pre-Next Fest) | Wider group | Where do players get stuck or quit? Does the ending hook work? |
+| Release candidate (Sep–Oct 2027) | Steam Playtest group, including Steam Deck players | Does the whole campaign hold up? Is the economy fair (no grinding)? |
 
 ### 20.2 What to watch during playtests
 
 - Where players get confused, stuck or bored.
 - Which moments make them react (laugh, lean in, say "whoa").
 - Whether they describe the game the way the elevator pitch does.
+- Whether players read the order from the Goose and the chalkboard without needing the on-screen list.
+- Whether chases feel fair: did the player see the grab coming?
+- How long players spend on the hub deciding between paying the debt and buying upgrades.
 
 ### 20.3 Success metrics
 
+✅ Approved 30 Nov 2026. Common benchmarks for a small premium Steam game, to revisit after the store page goes live.
+
 | Metric | Target |
 |---|---|
-| Wishlists before launch | TBD |
-| Steam review score | TBD (e.g. 80%+ positive, "Very Positive") |
-| Median play time | TBD |
-| Demo completion rate | TBD |
+| Wishlists before launch | 7,000+ by launch week (at least 2,000 by Next Fest) |
+| Steam review score | 85%+ positive ("Very Positive") |
+| Median play time | 4+ hours (Steam's refund window is 2 hours) |
+| Demo completion rate | 50%+ of demo players finish shift 3 |
 | Steam Deck status | ✅ Verified |
 
 ---
@@ -1141,6 +1316,9 @@ TBD
 | 7 | Co-op group runs: does the group debt scale with the number of cooks, and can a run continue when friends are missing? | Netcode prototype (Jan 2027) | Zach |
 | 2 | Native Linux build, or Windows build through Proton only? | Before the first Deck test (Jan 2027) | Zach |
 | 3 | Launch languages? | 30 Apr 2027 | Zach |
+| 8 | Who makes the art and the audio: Zach, a contractor or asset stores? | 31 Jan 2027 | Zach |
+| 9 | How did the cook end up in debt to the Golden Goose, and how much is the debt? | 30 Jun 2027 (store page and demo ending) | Zach |
+| 10 | Final price within $9.99–$19.99 ($14.99 recommended) | 25 Oct 2027 | Zach |
 
 ### 21.2 Decision log
 
@@ -1174,6 +1352,7 @@ TBD
 | 30 Nov 2026 | Abilities: every verb is available from the start and maps to one Input Map action (wall-run is automatic); upgrades improve abilities but never unlock them; the giant's grab is the only enemy ability | Keeps controls simple (pillar 2) and nothing core behind money. Grappling levers, grappling onto giants and dodging a grab are to be tested in the prototype. |
 | 30 Nov 2026 | Giant chase: a giant at peak hunger chases a cook around the inn, and cooks parkour away from its grabs. The chase lasts until it catches a cook or food is served to its platter. Updates 4.6, 5.3 and 6. | Zach. Turns the fail state into a movement showcase (pillars 3 and 4). |
 | 30 Nov 2026 | Mechanics: no combat; contraptions swap food rather than simulate cutting; spilled food turns static; at most about 40 awake ingredient bodies; host-simulated physics in co-op (to confirm); autosave after each shift and purchase, never mid-shift; one solo save plus one per co-op run; stars from total pay | Fits the 3 ms physics budget on the Steam Deck and keeps saves simple |
+| 30 Nov 2026 | Sections 8–23 approved: 5 areas and 22 shifts with a set-piece shift per area (no boss fights); vertical slice is Kitchen shift 3; 6 giant types; control bindings (grapple left trigger, grab right trigger); art, audio and UI direction; $14.99 recommended price with a 10% launch discount; free update after launch, no paid DLC; success targets (7,000+ wishlists, 85%+ reviews) | Completes the GDD; scope cut path is 4 areas and about 18 shifts before cutting quality |
 
 ---
 
@@ -1192,6 +1371,8 @@ TBD
 | 1.4 | 30 Nov 2026 | Section 5 approved: the Cook (unnamed, silent, meat-hook grapple), 15× giant scale, starting movement values, first-person camera and comfort options, states with no health bar |
 | 1.5 | 30 Nov 2026 | Section 6 approved: abilities with Input Map action names, limits, pillars and data files; ability interactions, with three ideas marked to test |
 | 1.6 | 30 Nov 2026 | Section 7 approved: system list, the giant chase (parkour away from grabs until caught or served), physics rules and budget, giant and Goose AI, items, save system, and new 7.7 shift scoring. Sections 4.2, 4.6, 4.8, 5.3 and 6 updated for the chase. |
+| 1.7 | 30 Nov 2026 | Sections 8–23 drafted for review: challenges and set pieces, achievements, control bindings, world and 22-shift level list, giant types and writing style, art and audio direction, UI and HUD, accessibility, technical design, price and demo, MoSCoW and content scope, playtests and success metrics, open questions 8–10, glossary |
+| 2.0 | 30 Nov 2026 | Sections 8–23 approved. Every section of the document is now approved; remaining unknowns are tracked as open questions in 21.1. |
 
 ---
 
@@ -1208,6 +1389,17 @@ TBD
 | **Vertical slice** | One small piece of the game built at final quality, to prove the whole thing works |
 | **MoSCoW** | Must / Should / Could / Won't: a way to prioritise features |
 | **Deck Verified** | Valve's top Steam Deck compatibility rating |
+| **Shift** | One level: a 4–6 minute round of cooking for the giants |
+| **Area** | One part of the inn (kitchen, cellar and larder, restaurant, guest floors, rooftop smokehouse); a chapter of the campaign |
+| **Contraption** | A kitchen machine that processes food (guillotine, hearth, catapult), worked with `activate` |
+| **Chase** | What a giant does at peak hunger: it leaves its seat and hunts a cook until it catches one or food is served to its platter |
+| **Grab** | A giant catching a cook; 3 grabs fail a shift |
+| **Lard run** | The sliding shift boost: fetch a lard barrel and grease the floors |
+| **Group debt** | The debt for one co-op run, shared by its cooks |
+| **Hub** | The Goose's perch and inn map, between shifts |
+| **Coyote time** | A short moment after leaving a ledge when a jump still works |
+| **Jump buffer** | A jump pressed just before landing still counts |
+| **Slide-hop** | Jumping out of a slide to keep its speed |
 
 ### References
 
