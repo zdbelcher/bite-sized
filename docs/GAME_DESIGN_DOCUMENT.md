@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Sections 1–3 approved (concept, vision, audience and market); later sections TBD |
-| **Version** | 1.2 |
+| **Status** | Sections 1–4 approved, plus the economy (9) and story premise (12); other sections TBD |
+| **Version** | 1.3 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -57,10 +57,13 @@
 | **Genre / sub-genre** | ✅ Co-op cooking / time-management game, with physics-based handling of giant ingredients |
 | **Camera / perspective** | ✅ First person, with the cook's hands visible |
 | **Player count** | ✅ Single-player, plus **online co-op** (2–4 players, planned via Steam lobbies and invites) |
-| **Structure** | ✅ Level-based shifts: handcrafted kitchens played as short timed shifts, scored with stars |
-| **Core loop** (one line) | ✅ Read a giant's order → haul giant ingredients → slice, cook and assemble at oversized stations → serve before the giant's hunger runs out → earn stars and unlock new kitchens and recipes |
-| **Design pillars** | ✅ 1. **Scale as an Obstacle** · 2. **Simple Controls, Physical Comedy** · 3. **The Pressure is On** (defined in [2.2](#22-design-pillars)) |
-| **Unique selling points** | ✅ Ingredients bigger than you, handled physically in first person · Hungry giants as the timer and the threat · Team-lifting feast-sized food in online co-op |
+| **Premise** | ✅ The human cook works at the inn for **the Golden Goose** to **pay off a debt** to her. Every coin earned either pays down the debt or buys an upgrade from the Goose. Paying the last coin wins the cook their freedom. |
+| **Setting** | ✅ A giant-scale inn with a restaurant inside it. Each chapter opens a new area of the inn (kitchen, cellar, restaurant, guest floors, rooftop smokehouse). |
+| **Structure** | ✅ Level-based shifts: handcrafted areas of the inn played as short timed shifts, scored with stars |
+| **Core loop** (one line) | ✅ Read a giant's order → haul giant ingredients → slice, cook and assemble at oversized stations → serve before the giant's hunger runs out → earn pay and stars → pay down the debt to the Golden Goose (which opens new areas of the inn) or buy her upgrades |
+| **Movement** | ✅ Fast, fluid, Titanfall-style first-person movement: sprint, slide, wall-run, double jump and a freely usable grappling hook, built for crossing a giant-scale inn |
+| **Design pillars** | ✅ 1. **Scale as an Obstacle** · 2. **Simple Cooking, Physical Comedy** · 3. **The Pressure is On** · 4. **Movement is the Joy** (defined in [2.2](#22-design-pillars)) |
+| **Unique selling points** | ✅ Ingredients bigger than you, handled physically in first person · Hungry giants as the timer and the threat · Team-lifting feast-sized food in online co-op · Titanfall-style movement through a giant's inn |
 | **Target audience** | ✅ Friend groups who play co-op chaos games (*Overcooked*, *PlateUp!*, *Lethal Company*), co-op streamers, and solo players who like cooking and time-management games. Ages 13+. |
 | **Session length** | ✅ One shift is 4–6 minutes; a typical sitting is 30–60 minutes |
 | **Total game length** | ✅ About 5–7 hours to finish the campaign; 12–15 hours for every star |
@@ -85,7 +88,8 @@ Bite Sized is a frantic, storybook cooking game where you play as an ordinary-si
 ### Concept risks to know now
 
 - **Online co-op is the biggest scope item.** Syncing physics-driven giant ingredients across the network is one of the hardest things in multiplayer games. Prototype it in pre-production (by end of January 2027), before the rest of the game depends on it. See [19.5 Risks](#195-risks).
-- **First person** needs comfort options from the start: field-of-view slider, head-bob off, motion-blur off. These also count for the Steam Deck.
+- **Fast first-person movement** (sliding, wall-running, grappling) raises the motion-sickness risk. Comfort options are needed from the first prototype: field-of-view slider, head-bob, camera-shake and motion-blur toggles. These also count for the Steam Deck.
+- **Movement has to be great, not just good.** It's now a pillar, and Titanfall's movement is the benchmark players will compare against. Prototype it first and keep tuning it all through production.
 - **Dark fairy tale** likely means a teen rating (around PEGI 12 / ESRB T). Keep threat and fail animations bloodless, and answer the Steam content survey to match.
 
 ---
@@ -96,22 +100,23 @@ Bite Sized is a frantic, storybook cooking game where you play as an ordinary-si
 
 *Guide: one paragraph describing the fantasy and the feeling of the game. What does the player get to be or do that they can't elsewhere?*
 
-✅ You are the smallest thing in the room, and the giants' dinner depends on you. Deep in a storybook world where giants rule, a human cook keeps a kitchen built for colossal appetites running: ingredients the size of boulders, knives like drawbridges, ovens you could walk into. Every dish is a feat of hauling, shoving and launching, done with your own two hands in first person while a hungry giant looms overhead, banging the table and watching. The fantasy is being the underdog who pulls off the impossible: a feast-sized meal served just in time, by someone barely taller than the plate. The feeling is a mix of panic and pride, with plenty of laughs when a runaway cheese wheel flattens a teammate.
+✅ You are the smallest thing in the room, and the giants' dinner depends on you. Deep in a storybook world where giants rule, a human cook keeps a kitchen built for colossal appetites running: ingredients the size of boulders, knives like drawbridges, ovens you could walk into. Every dish is a feat of hauling, shoving and launching, done with your own two hands in first person while a hungry giant looms overhead, banging the table and watching. And the cook isn't here by choice: they owe a debt to the Golden Goose who runs the inn, and every shift is another step toward paying it off and walking out free. The fantasy is being the underdog who pulls off the impossible: a feast-sized meal served just in time, by someone barely taller than the plate. The feeling is a mix of panic and pride, with plenty of laughs when a runaway cheese wheel flattens a teammate.
 
 ### 2.2 Design pillars
 
 *Guide: 3–5 short phrases that define what the game is at its core. Every feature must support at least one pillar; if it supports none, cut it. Write what each pillar does and doesn't mean, so it can settle arguments.*
 
-✅ Approved 30 Nov 2026. Pillars and their meaning written by Zach.
+✅ Approved 30 Nov 2026. Pillars and their meaning written by Zach. Pillar 4 added and pillar 2 reworded on 30 Nov 2026 for the Titanfall-style movement. The wording of both was approved the same day.
 
 | Pillar | This means… | This does NOT mean… |
 |---|---|---|
 | 1. **Scale as an Obstacle** | Ingredients and tools aren't just items; they are heavy physics objects and terrain. A dropped cabbage blocks a doorway, a fallen loaf becomes a ramp, and the kitchen layout itself is shaped by giant-sized things. | Inventory slots or items that snap into your hands. Also not realistic simulation: weight is exaggerated to be fun to move, never tedious. |
-| 2. **Simple Controls, Physical Comedy** | Basic inputs: push, pull, throw, activate lever. The challenge and the laughs come from momentum, weight and chaotic kitchen contraptions (guillotines, catapults). | Complex controls, combos or precise aiming. If a task needs a new button, it should become a contraption instead. |
-| 3. **The Pressure is On** | The customer isn't a UI ticket icon on the screen; it's a looming, animated giant banging on the table, casting shadows and drooling over the kitchen. Its hunger is the timer. | Unreadable orders. What each giant wants and how long you have must still be clear at a glance, including on the Steam Deck's small screen: shown in the world (a giant holding up a slate, pointing, a menu chalkboard), with an optional HUD as an accessibility setting. |
+| 2. **Simple Cooking, Physical Comedy** | Cooking uses basic inputs: grab, push, pull, throw, activate lever. The challenge and the laughs come from momentum, weight and chaotic kitchen contraptions (guillotines, catapults). The game's skill depth lives in movement (pillar 4), not in cooking controls. | Complex cooking controls, combos or precise aiming. If a cooking task needs a new button, it should become a contraption instead. |
+| 3. **The Pressure is On** | The customer isn't a UI ticket icon on the screen; it's a looming, animated giant banging on the table, casting shadows and drooling over the kitchen. Its hunger is the timer. | Unreadable orders. What each giant wants and how long you have must still be clear at a glance, including on the Steam Deck's small screen: called out by the boss, the Golden Goose, and then kept visible in the world (her magic chalkboard, which appears in several places at once, and the giant pointing), with subtitles and an optional HUD as accessibility settings. |
+| 4. **Movement is the Joy** | Getting around the giants' inn is the most fun thing in the game. Fast, fluid, Titanfall-style movement (sprint, slide, wall-run, double jump, a freely usable grappling hook) through spaces built at giant scale: table legs to wall-run, rafters to swing from, spilled food to slide over. Skill shows in how fast and stylishly you cross the room. | Movement that ignores weight: an empty-handed cook flies, while a cook dragging a boulder-sized tomato is slow (pillar 1). Also not hard to start: basic movement is easy, and mastery comes from chaining moves together. |
 
 How the other decisions fit the pillars:
-- **Online co-op** is supported by pillar 2: more cooks means more momentum and more collisions. Solo must still be fully playable.
+- **Online co-op** is supported by pillars 2 and 4: more cooks means more momentum, more collisions and more showing off. Solo must still be fully playable.
 - **The dark fairy-tale tone** is carried by pillar 3: the giant is the menace.
 
 ### 2.3 Player experience goals
@@ -122,12 +127,12 @@ How the other decisions fit the pillars:
 
 | Rank | Experience (MDA aesthetic) | Wanted? | How the game delivers it |
 |---|---|---|---|
-| 1 | **Challenge**: game as obstacle course / mastery | **Core** | Timed shifts, several hungry giants at once, star scores to chase. Mastery is learning to move heavy things efficiently and use contraptions well. |
-| 2 | **Sensation**: game as sense-pleasure | **Core** | The weight and momentum of giant ingredients, the thunk of the guillotine, the roar of the hearth, giants shaking the room. Strong feedback ("juice") on every push, throw and lever. |
+| 1 | **Challenge**: game as obstacle course / mastery | **Core** | Timed shifts, several hungry giants at once, star scores to chase. Mastery is chaining movement to cross the inn fast, moving heavy things efficiently and using contraptions well. |
+| 2 | **Sensation**: game as sense-pleasure | **Core** | The speed and flow of sliding, wall-running and grappling through a giant inn; the weight and momentum of giant ingredients; the thunk of the guillotine, the roar of the hearth, giants shaking the room. Strong feedback ("juice") on every move, push, throw and lever. |
 | 3 | **Fellowship**: game as social framework | **Core** | Online co-op: team lifts, shouted plans, accidents caused by friends. Built to be fun to watch on streams. |
 | 4 | **Fantasy**: game as make-believe | **Strong** | Being a tiny human in a giant's kitchen, shown through first-person scale. |
-| 5 | **Narrative**: game as drama | **Light** | Storybook framing between kitchens: who the giants are, and why a human cooks for them. No dialogue during shifts. |
-| 6 | **Discovery**: game as uncharted territory | **Light** | Each new kitchen reveals a new contraption or giant to learn. |
+| 5 | **Narrative**: game as drama | **Light** | Storybook framing between areas of the inn: how the cook came to owe the Golden Goose, who the giants are, and the road to paying off the debt. No dialogue during shifts beyond the Goose's calls. |
+| 6 | **Discovery**: game as uncharted territory | **Light** | Each new area of the inn reveals a new contraption, giant or route to learn. |
 | – | **Expression**: game as self-discovery | Not a goal | Players improvise physics solutions, but there's no customisation or building. |
 | – | **Submission**: game as relaxing pastime | **No** | The game is frantic by design. Difficulty options can soften it, but it's never meant to be relaxing. |
 
@@ -142,6 +147,7 @@ How the other decisions fit the pillars:
 1. **You're the small one.** Ingredients bigger than you (boulder tomatoes, car-sized bread) are heaved, dragged and rolled in first person into giant contraptions like a guillotine slicer and a roaring hearth. *Gif test: a tiny cook shoving a tomato the size of a boulder into a guillotine.*
 2. **The customers are the threat.** Giants are the timer: their growing hunger is shown on them, not just a bar. Let it run out and a giant comes for the cook.
 3. **Feast-sized co-op.** Some loads need two or more cooks, so online co-op turns into shouting "lift on three!".
+4. **Fly through a giant's inn.** Titanfall-style sliding, wall-running and grappling across rooms built for giants. *Gif test: a cook grapples off a giant's tankard, wall-runs a table leg and slides under the giant's plate to drop a loaf on it.*
 
 ### 2.5 What this game is NOT
 
@@ -153,8 +159,9 @@ How the other decisions fit the pillars:
 - **No inventory, crafting or menus during a shift.** Everything happens with your hands, in the world (pillars 1 and 2).
 - **Not horror.** No gore and no jump scares. Dread comes from the giants' presence, not shocks (pillar 3).
 - **No fighting the giants.** The cook can't attack or defeat them. The only way to win is to feed them.
-- **Not open world.** Kitchens are picked from a storybook map menu, and there's no exploring between shifts.
-- **No procedurally generated kitchens.** Every kitchen is handcrafted.
+- **Not open world.** Shifts are picked from a map of the inn (a menu), and there's no free exploring between shifts.
+- **No procedurally generated kitchens.** Every area of the inn is handcrafted.
+- **No grinding.** The debt can be paid off by playing the campaign normally. Replaying shifts speeds things up, but is never required to reach the ending.
 - **No online play with strangers at launch.** Co-op is with friends through Steam invites. No public matchmaking, no PvP.
 - **No local split-screen.** First-person co-op is online only. Steam Remote Play Together can cover couch play.
 - **No live service.** No microtransactions, battle pass or always-online requirement. Solo play works offline.
@@ -229,13 +236,60 @@ Two of Steam's 20 tag slots are left free for later, for example a tag players c
 
 ## 4. Gameplay overview
 
+✅ Approved 30 Nov 2026.
+
 ### 4.1 Player verbs
 
 *Guide: the main actions the player performs, as single verbs (run, jump, dash, shoot, grab, build, talk, sneak…). These become the Input Map actions and drive almost every other system.*
 
-| Verb | Frequency (constant / often / rare) | Notes |
+Two kinds of verbs:
+- **Movement verbs** are deep and fast, Titanfall-style (pillar 4). This is where the skill ceiling is.
+- **Cooking verbs** stay few and simple (pillar 2). If a cooking task seems to need a new verb, make it a contraption instead.
+
+**Movement**
+
+| Verb | Frequency | Notes |
 |---|---|---|
-| TBD | | |
+| **Move** | Constant | Fast run. Looking up at the giants mid-run is part of the show. |
+| **Look** | Constant | First-person camera. |
+| **Sprint** | Constant | Faster run (toggle). An "auto-sprint" setting removes the button, which helps on the Steam Deck. |
+| **Slide** | Often | Crouch while sprinting. Keeps momentum, goes faster downhill and on greased floors, and can be chained into a jump (slide-hop) to keep speed. Slide under tables, chairs and giants' feet. |
+| **Jump / double jump** | Constant | A second jump in mid-air, which can change direction. Spilled food is terrain to vault over (pillar 1). |
+| **Wall-run** | Often | Automatic when jumping along a wall: inn walls, giant table legs, shelves, barrels. Jump off to chain into the next wall or a grapple. |
+| **Grapple** | Constant | A grappling hook, **free to use**: no cooldown and no ammo, one hook out at a time. Hooks onto any surface in range (range tuned in prototyping) to swing, reel in or fling yourself. Yanks **light** ingredients to you, but can't haul heavy ones (pillar 1). |
+
+**Cooking**
+
+| Verb | Frequency | Notes |
+|---|---|---|
+| **Grab** (hold) | Constant | Hold to grip an ingredient or tool, then push, pull or drag it by moving. Small items are lifted; big ones are dragged or rolled. Nothing snaps into your hands (pillar 1). |
+| **Throw** | Often | Release a held item with force: toss small food onto a plate (including in mid-air, mid-slide or mid-swing), or shove a big one down a ramp or into a contraption. |
+| **Activate** | Often | Pull a lever, turn a crank, hit a button: drop the guillotine, fire the catapult, open the hearth. |
+| **Ping** | Often (co-op) | Point at something to mark it for teammates ("this one!"). Also useful solo to mark your next target. |
+
+**Weight changes how you move** (pillars 1 and 4 together):
+
+| Carrying | Movement allowed |
+|---|---|
+| Nothing | Everything at full speed |
+| A small item (bread roll, onion) | Everything; throw it mid-move |
+| A heavy item (boulder tomato, cheese wheel) | Slow walk only. No sprint, double jump, wall-run or grapple. It can slide downhill or on greased floors. |
+| A heavy item with teammates | Faster together, still on the ground |
+
+### 4.1.1 Shift boosts
+
+✅ Decided 30 Nov 2026: boosts are gathered during a shift and last for that shift. Details approved the same day.
+
+A boost **costs time, never currency**. Getting it means a detour away from cooking while the giants get hungrier. In return, it helps **the whole team** for the rest of the shift.
+
+| Boost | How to get it | Effect (rest of the shift) |
+|---|---|---|
+| **Lard run** (sliding) | Fetch a barrel of lard from somewhere off the main route (cellar, larder, top of a shelf) and smash it in the kitchen to grease the floors | The whole team's slides are faster and longer, and heavy ingredients slide too. Takes about 30–60 seconds away from orders. |
+| More boosts | TBD | Only sliding is confirmed. Any new boost must follow the same rule: costs time, helps the team, lasts one shift. |
+
+Deciding *when* to go for the lard (early, when it's safe, or late, when it's needed most) is the tactical layer of a shift.
+
+Shift boosts are separate from **the Goose's upgrades** (4.4 and [9](#9-progression-rewards-and-economy)), which are permanent and bought with money between shifts.
 
 ### 4.2 Core loop (seconds)
 
@@ -243,12 +297,40 @@ Two of Steam's 20 tag slots are left free for later, for example a tag players c
 
 ```mermaid
 flowchart LR
-    A[Action: TBD] --> B[Feedback: TBD]
-    B --> C[Reward: TBD]
-    C --> A
+    A[The Golden Goose calls out a giant's order] --> B[Race to the ingredient: sprint, slide, wall-run, grapple]
+    B --> C[Grab it and haul it back]
+    C --> D[Process it in a contraption: slice, cook, launch]
+    D --> E[Haul or throw it onto the giant's platter]
+    E --> F[Giant eats: hunger drops, pay and tips]
+    F --> G[The Goose reacts: praise, scolding, next order]
+    G --> A
 ```
 
-TBD: describe the loop in words.
+#### The boss: the Golden Goose
+
+✅ Decided 30 Nov 2026: the cook's boss is **the Golden Goose**. She tells the cook each giant's order and keeps them updated on its status. The cook works for her to **pay off a debt** they owe her; she pays the cook's wages and sells upgrades. Details approved the same day.
+
+The Golden Goose runs the inn's restaurant from her perch at the door. She is the voice of every shift. Her lines are **direct**: clear information, not snark or jokes. Her personality will be explored during development.
+
+| When | What the Goose does |
+|---|---|
+| A new order comes in | Calls out which giant wants what |
+| An order is running late | Warns that the giant is getting hungry |
+| A giant is about to grab | Gives the last warning before "you're on the menu" |
+| A dish is served | Says whether it was good or what went wrong |
+| A shift boost is worth getting | Says where it is |
+| The shift ends | Gives the result: stars, then the cook's pay |
+| Between shifts | Takes debt payments and offers her upgrades for sale |
+
+**Readability rules** (pillar 3: the order is never a ticket icon on the screen):
+- **The Goose's call is the order.** The giant's body still shows the hunger: drooling, banging, glaring.
+- **The order stays visible in the world after the call.** The Goose chalks it onto her **magic chalkboard**, which appears in several places at once: by her perch at the door, in the kitchen, and along the routes to the ingredients. Whatever she writes shows up on every copy at the same moment. The giant also points at what it wants. A cook who missed the call can look it up wherever they are, mid-run.
+- **Subtitles are always available** for the Goose's lines, with an optional on-screen order list as an accessibility setting.
+- **Short calls,** so several orders can overlap without the Goose talking over herself.
+
+**Voice:** use expressive honks and gibberish with subtitles (*Animal Crossing*-style) rather than full voice acting. This is cheaper, has no translation cost for voice, and works in every launch language.
+
+Ingredients are spread around the inn (larder shelves, cellar, hanging from rafters), so getting to them is a movement challenge: the fast, empty-handed run out is the fun part (pillar 4), and the heavy haul back is the hard part (pillar 1). Light ingredients can be grappled straight to you. The cook then processes the ingredient in a contraption. For example, roll a tomato under the guillotine and pull the lever, or shove a loaf into the hearth and pull it out before it burns. Some dishes combine two prepared ingredients on the platter. Serving fast keeps the giant's hunger down and earns tips on top of the dish's pay. Mistakes cost pay and time: burnt food, the wrong dish, food dropped on the floor. Within a minute, several orders and giants overlap, so the loop becomes juggling.
 
 ### 4.3 Session loop (minutes)
 
@@ -256,48 +338,70 @@ TBD: describe the loop in words.
 
 ```mermaid
 flowchart LR
-    S[Start: TBD] --> P[Play: core loop repeated] --> E[End: TBD] --> R[Result / reward: TBD] --> S
+    S[Pick a shift on the inn map] --> I[Giants arrive: 5-second intro]
+    I --> P[4–6 minute shift: core loop under rising pressure]
+    P --> E[Shift ends: the timer runs out, or too many cooks get grabbed]
+    E --> R[Result: 0–3 stars and the shift's pay]
+    R --> D[Between shifts: pay down the debt or buy the Goose's upgrades]
+    D --> S
 ```
 
-TBD
+A shift starts with the giants stomping in and taking their seats. Orders begin slowly, then speed up and overlap. Somewhere in the area there's a shift boost (4.1.1), and the team decides when it's worth the detour. Each area adds an event partway through, such as a second giant arriving or the hearth flaring. The shift ends when its timer runs out. Its earnings (dishes served plus speed tips, minus mistakes) decide the stars, and more stars mean a pay bonus. Between shifts, at the Goose's perch, the cook decides what to do with the money: pay down the debt or buy an upgrade. A failed shift restarts in seconds.
 
 ### 4.4 Meta loop (hours)
 
 *Guide: what keeps players coming back across sessions: unlocks, story, upgrades, new areas, mastery, collectibles.*
 
-TBD
+- **One giant inn:** the game takes place in an enormous giants' inn with a restaurant inside it. Each chapter opens a new area of the inn, with its own giants, contraptions, hazards and movement routes. Areas: **kitchen → cellar and larder → restaurant → guest floors → rooftop smokehouse**. On the guest floors, orders become **room service**: dishes are hauled up stairwells, through rafters and along corridors to giant guests in their rooms, which is the biggest movement challenge. The draft scope is about 5 areas with 4–5 shifts each, confirmed in [19.2](#192-content-scope). Areas share art (one inn), which saves production time.
+- **The debt** (✅ decided 30 Nov 2026): the cook owes the Golden Goose. **Debt payments open new areas**: paying off each chunk earns her trust and the next area of the inn. Paying the **last coin** wins freedom and ends the campaign. After that, players can keep playing shifts for stars.
+- **Spend or pay?** Every coin is a choice. Pay the debt to move on, or buy one of the Goose's upgrades to earn faster later. That's the long-term decision of the game.
+- **The Goose's upgrades** (see [9](#9-progression-rewards-and-economy)): permanent improvements bought between shifts. Longer grapple range, longer slides, a stronger grip for hauling heavy food faster, sharper or faster contraptions.
+- **Story pages:** a short illustrated storybook page between areas tells how the cook ended up in debt, who the giants are, and the road to freedom (narrative is "light").
+- **Mastery:** going back for 3 stars on every shift, with friends or solo. Better stars mean better pay.
+- **Light cosmetics (could-have):** cook hats and aprons bought from the Goose, mainly so co-op players can tell each other apart.
 
 ### 4.5 Goals and objectives
 
 | Layer | Goal |
 |---|---|
-| Moment-to-moment | TBD |
-| Per level / session | TBD |
-| Whole game | TBD |
-| Optional / completionist | TBD (feeds the achievements list) |
+| Moment-to-moment | Get the next ingredient to the right contraption, and the right dish to the right giant, before its hunger runs out |
+| Per level / session | Survive the shift, earn as much pay as possible and get 1–3 stars |
+| Between shifts | Choose between paying down the debt and buying an upgrade |
+| Whole game | **Pay off the debt to the Golden Goose and win freedom**, opening every area of the inn on the way |
+| Optional / completionist | 3 stars on every shift, every upgrade, plus achievements such as paying off the debt, serving a giant in under 10 seconds, finishing a shift with no grabs, crossing the restaurant without touching the floor, or launching a dish across the kitchen by catapult |
 
 ### 4.6 Win, lose and failure states
 
 *Guide: how does the player fail, what does failure cost them, and how fast do they get back into play? Fast retries suit skill-based games.*
 
+**"You're on the menu":** each giant has a hunger level, shown on the giant itself (drooling, banging the table, glaring down). If it peaks, the giant reaches into the kitchen and **grabs a cook**.
+
 | Situation | What happens | Cost to player | Time to retry |
 |---|---|---|---|
-| TBD | | | |
+| Wrong, burnt or dropped dish | The giant rejects it (spits it out, or it splats on the floor and becomes an obstacle) | Lost pay for that dish, and lost time | None: keep playing |
+| A giant's hunger peaks | The giant snatches the nearest cook and dangles them over its mouth: a dark storybook moment, bloodless. The cook escapes after a few seconds (dropped down a chute back into the kitchen). The giant's hunger resets partway. | One of the shift's **3 grabs** used; the cook is out of play for about 10 seconds; the Goose docks some pay | Back in about 10 seconds |
+| Third grab in a shift | **Shift failed.** Short dark storybook ending: the giants close in, then the page turns. | No stars and **no pay** for the shift. The debt never grows, so failing only costs time. | Instant restart: one button, under 5 seconds |
+| Timer runs out | **Shift complete**: stars and pay | – | – |
+
+In co-op, a grabbed cook is out for a moment while teammates scramble. That's tension, and good for clips.
 
 ### 4.7 Game modes
 
 | Mode | Description | In demo? | At launch? |
 |---|---|---|---|
-| Main game | TBD | TBD | ✅ |
-| TBD | | | |
+| Campaign (solo) | Every area and shift, played alone. Tuned so solo is fully winnable: contraptions such as carts, ramps and pulleys stand in for a second pair of hands. | ✅ First area, the kitchen (3 shifts) | ✅ |
+| Campaign (online co-op) | The same campaign with 2–4 friends through Steam invites. Orders and giants scale to the number of cooks. **The group works toward a unique group debt for that run** (✅ decided 30 Nov 2026): a co-op run is its own campaign, with its own debt, shared purse and progress, separate from each player's solo campaign. Details: the host's game stores the run (synced with Steam Cloud); the run can continue if a friend is missing; spending at the Goose's perch is proposed by any cook and confirmed by the host. | TBD (open question 6) | ✅ |
+| Tutorial | The first shifts double as the tutorial: one giant, one contraption, every verb taught by doing. Movement is taught first, on a route through the kitchen that is fun to repeat. | ✅ | ✅ |
+
+No separate endless or versus mode (see anti-goals).
 
 ### 4.8 Difficulty
 
 | Field | Answer |
 |---|---|
-| Difficulty philosophy | TBD (fixed, selectable, adaptive, assist options) |
-| Difficulty curve | TBD (how it ramps across the game) |
-| Difficulty options | TBD (see [Accessibility](#16-accessibility)) |
+| Difficulty philosophy | One designed difficulty. Stars are the skill ladder: 1 star is achievable for most players, 3 stars is for masters. Assist options make it easier without a separate "easy mode". |
+| Difficulty curve | Each area introduces one new contraption, hazard or movement challenge (e.g. rafters to grapple across), teaches it in its first shift, then combines it with earlier ones. Within an area, later shifts add more giants and faster hunger. Movement mastery makes shifts easier, so skilled movers earn 3 stars sooner. The Goose's upgrades are a soft difficulty option: players who struggle can buy help, at the cost of paying the debt later. |
+| Difficulty options | Slower hunger · more grabs allowed per shift · "storybook mode" where giants never grab · optional on-screen order HUD (pillar 3's accessibility setting) · auto-sprint · grapple aim assist. Comfort: FOV slider, camera shake and head-bob off, motion blur off. Co-op scales with player count. See [Accessibility](#16-accessibility). |
 
 ---
 
@@ -418,18 +522,35 @@ TBD: enemy behaviour states (idle, patrol, chase, attack, flee), perception, and
 
 *Guide: how the player and the game change over time: new abilities, stats, areas, story, or just the player's own skill.*
 
+✅ Decided 30 Nov 2026: money pays down the debt to the Golden Goose or buys her upgrades; debt payments open new areas; paying it all off ends the campaign; in co-op, the group works toward a unique group debt for that run. Details below approved the same day.
+
 | Type | How it works |
 |---|---|
-| Ability / skill unlocks | TBD |
-| Character stats / upgrades | TBD |
-| World / level unlocks | TBD |
-| Player skill (mastery) | TBD |
+| Ability / skill unlocks | All movement verbs are available from the start, taught in the first shifts. Nothing core is locked behind money. |
+| Character stats / upgrades | **The Goose's upgrades**, bought with money between shifts. They're permanent and improve, rather than unlock, what the cook can do. |
+| World / level unlocks | **Debt payments.** Each chunk of debt paid opens the next area of the inn. |
+| Player skill (mastery) | The real progression. Movement chains, routes and contraption timing make shifts faster, which earns stars and more pay. |
+
+**Upgrade list** (each must support a pillar; prices tuned in playtests):
+
+| Upgrade | Effect | Pillar |
+|---|---|---|
+| Longer hook | More grapple range | 4 |
+| Quick reel | Faster grapple pull | 4 |
+| Waxed boots | Longer, faster slides (stacks with a lard run) | 4 |
+| Strong grip | Haul heavy ingredients a little faster | 1 |
+| Sharper blade / hotter hearth | Faster contraptions | 2 |
+| Cook's hat and apron styles | Cosmetic, so co-op players can tell each other apart | – |
 
 ### 9.2 Rewards
 
 | Reward | Earned by | Why it feels good |
 |---|---|---|
-| TBD | | |
+| Pay and tips | Serving dishes, fast | Immediate, and it adds up toward freedom |
+| Stars (0–3) | A shift's total earnings | Skill rating, and a pay bonus |
+| A new area of the inn | Paying a chunk of the debt | New giants, contraptions and routes to master |
+| Upgrades | Buying them from the Goose | The cook gets noticeably faster and stronger |
+| Freedom | Paying the last coin | The ending: the cook walks out of the inn free |
 
 ### 9.3 Economy (if any)
 
@@ -437,7 +558,13 @@ TBD: enemy behaviour states (idle, patrol, chase, attack, flee), perception, and
 
 | Resource | Sources | Sinks | Notes |
 |---|---|---|---|
-| TBD | | | |
+| **Money** (coins, name TBD) | Pay per dish served, speed tips, star bonus at the end of a shift. In co-op, pay goes into the group's shared purse for that run. | Debt payments (open areas; the last one ends the game); the Goose's upgrades | One currency only. No real-money purchases. |
+| **The debt** | Starts at a set amount; never grows | Debt payments | Sized so the campaign's shifts pay it off with some upgrades bought along the way, with no grinding |
+
+Balance rules:
+- **Upgrades are an investment.** They make later shifts pay more, so buying some is never a trap.
+- **Never stuck.** If a player spends everything on upgrades, replaying any shift still earns money toward the next payment.
+- **Failing costs time, not money.** A failed shift pays nothing, but the debt never grows and nothing is taken away.
 
 ### 9.4 Achievements (draft)
 
@@ -525,17 +652,19 @@ TBD
 
 | Field | Answer |
 |---|---|
-| Premise | TBD |
-| Narrative importance | TBD (none / light / central) |
-| Structure | TBD (acts, chapters, environmental storytelling only…) |
-| Delivery | TBD (cutscenes, dialogue, text, environment, item descriptions) |
-| Ending(s) | TBD |
+| Premise | ✅ An ordinary human owes a debt to the Golden Goose, who runs a giant-scale inn with a restaurant inside it. To pay it off, the human works in her kitchen, cooking for colossal, hungry giants. How the debt came about: TBD, explored during development. |
+| Narrative importance | ✅ Light (see 2.3) |
+| Structure | ✅ Chapters, one per area of the inn, each opened by a debt payment |
+| Delivery | ✅ Illustrated storybook pages between areas; the Goose's direct calls during shifts; environmental details in the inn |
+| Ending(s) | ✅ Paying the last coin of the debt wins the cook's freedom and ends the campaign. Shifts stay playable afterwards. |
 
 ### 12.1 Characters
 
 | Character | Role | Personality | Arc |
 |---|---|---|---|
-| TBD | | | |
+| **The cook** (player) | Works off the debt in the Goose's kitchen. In co-op, each player is a cook. | Silent (first person) | From indebted kitchen hand to free |
+| **The Golden Goose** | Boss and owner of the inn's restaurant. Calls out orders, pays wages, takes debt payments, sells upgrades. | Direct; explored during development | TBD |
+| **The giants** | The customers, the timer and the threat | Hungry, menacing, impatient; each with a distinct look and appetite | – |
 
 ### 12.2 Tone and writing style
 
@@ -773,8 +902,9 @@ TBD
 
 | Prototype | Question it answers | Done by |
 |---|---|---|
+| Movement | Is sprinting, sliding, wall-running, double jumping and grappling around a grey-box giant room fun on its own, on mouse and keyboard and on a gamepad? | Mid-Jan 2027 (first) |
 | Core loop | Is hauling one giant ingredient through one station and serving one giant fun with grey boxes? | 31 Jan 2027 |
-| Co-op netcode | Can 2 players online carry, drop and process the same physics ingredient without glitches? | 31 Jan 2027 |
+| Co-op netcode | Can 2 players online carry, drop and process the same physics ingredient, and grapple and move at full speed, without glitches? | 31 Jan 2027 |
 | Scale and camera | Does first person sell the giant scale, and does it stay readable during a busy shift? | 31 Jan 2027 |
 
 ### 19.5 Risks
@@ -784,7 +914,9 @@ TBD
 | 60 FPS on the Deck limits visuals | Medium | High | Profile the baseline scene on the Deck in January; follow the rendering defaults |
 | About 8 months of production is tight for 3D | High | High | Keep scope small; if the vertical slice slips past May, move the launch rather than cutting quality |
 | Online co-op with physics-driven ingredients is hard to sync and test, and adds bugs late | High | High | Build a 2-player netcode prototype (carry and drop a giant ingredient) by end of January 2027. Use GodotSteam lobbies with one player hosting, so no servers. If it isn't solid by the vertical slice, ship solo first and add co-op in a free update. |
-| First-person motion sickness | Medium | Medium | FOV slider, head-bob and motion-blur toggles from the first prototype |
+| First-person motion sickness, made worse by fast slide/wall-run/grapple movement | High | Medium | FOV slider, head-bob, camera-shake and motion-blur toggles from the first prototype; playtest with people prone to motion sickness |
+| Fast movement and the grappling hook make online co-op harder: players move quickly and the grapple pulls ingredients | Medium | High | Each player's client controls their own movement (normal for co-op), so it feels instant. Include the grapple and fast movement in the January netcode prototype. |
+| Movement feels merely OK, which breaks a pillar | Medium | High | Movement prototype first; tune speed, momentum and grapple feel weekly; get movement-game fans into playtests early |
 
 ### 19.6 Team and tools
 
@@ -841,6 +973,7 @@ TBD
 | 4 | ~~Confirm the drafted Section 1 and 2 fields~~ Approved 30 Nov 2026 | 15 Dec 2026 | Zach |
 | 5 | Online co-op model: Steam lobbies with one player hosting (planned), and how physics objects are synced | End of Jan 2027 (netcode prototype) | Zach |
 | 6 | Does the Next Fest demo include online co-op? | 30 Jun 2027 | Zach |
+| 7 | Co-op group runs: does the group debt scale with the number of cooks, and can a run continue when friends are missing? | Netcode prototype (Jan 2027) | Zach |
 | 2 | Native Linux build, or Windows build through Proton only? | Before the first Deck test (Jan 2027) | Zach |
 | 3 | Launch languages? | 30 Apr 2027 | Zach |
 
@@ -863,6 +996,14 @@ TBD
 | 30 Nov 2026 | Pillars: Scale as an Obstacle; Simple Controls, Physical Comedy; The Pressure is On | Zach's rewrite. Every feature must support at least one. |
 | 30 Nov 2026 | Anti-goals: no fighting giants, co-op with friends only (no public matchmaking or PvP), no local split-screen, no live service, solo works offline | Protects the launch date and cuts netcode and moderation work |
 | 30 Nov 2026 | Primary audience: online co-op friend groups and streamers; Teen rating target; expected price $9.99–$19.99 | Section 3 market review: the first-person physics co-op hits sell to friend groups at low prices |
+| 30 Nov 2026 | Titanfall-style movement: sprint, slide, wall-run, double jump and a grappling hook with no cooldown. New pillar 4 "Movement is the Joy"; pillar 2 reworded to "Simple Cooking, Physical Comedy". | Zach: movement must be the most fun part, to make the most of the giant-scale tavern |
+| 30 Nov 2026 | Shift boosts cost time to gather, help the whole team and last one shift; the first is enhanced sliding (lard run) | Zach: a risk/reward detour during each shift |
+| 30 Nov 2026 | Setting: one enormous giants' tavern, with each chapter opening a new area | Strong identity; areas share art, which saves production time |
+| 30 Nov 2026 | The cook's boss is the Golden Goose: she calls out each giant's order and updates the cooks on its status | Zach: a character as the voice of every shift, in place of on-screen order tickets |
+| 30 Nov 2026 | Setting changed from a tavern to a giant-scale inn with a restaurant inside it | Zach: in-world lore. An inn adds guest floors, which opens up room-service shifts. |
+| 30 Nov 2026 | The Golden Goose's lines are direct (no snark); her personality will be explored during development | Zach |
+| 30 Nov 2026 | Lore: the cook works for the Golden Goose to pay off a debt. Money pays the debt or buys her upgrades; debt payments open new areas; paying it all off wins freedom and ends the campaign; in co-op every cook gets full pay. | Zach. Gives the campaign a goal and a spend-or-pay decision. |
+| 30 Nov 2026 | Co-op changed: the group works toward a unique group debt for that run (its own debt, shared purse and progress), replacing full pay for each cook | Zach |
 
 ---
 
@@ -877,6 +1018,7 @@ TBD
 | 1.0 | 30 Nov 2026 | Concept approved: every Section 1 field confirmed, including the art style and the pillars' "does NOT mean" column |
 | 1.1 | 30 Nov 2026 | Section 2 approved: high concept, ranked experience goals (MDA), experience goal sentence, anti-goals |
 | 1.2 | 30 Nov 2026 | Section 3 approved: player profile, six comparable games with Steam data, market positioning, expected price range, draft Steam tags |
+| 1.3 | 30 Nov 2026 | Section 4 approved: Titanfall-style movement and grappling hook, lard-run shift boosts, the Golden Goose as boss with a magic chalkboard, a giant-scale inn with a restaurant, and the debt (pay or upgrade, payments open areas, freedom ending, group debt per co-op run). Pillar 4 added, pillar 2 reworded; Sections 9 and 12 partly filled in. |
 
 ---
 
