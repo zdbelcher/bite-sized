@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Draft: concept stage |
-| **Version** | 0.1 |
-| **Last updated** | 29 November 2026 |
+| **Status** | Concept approved (Section 1); later sections TBD |
+| **Version** | 1.0 |
+| **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
 
@@ -47,24 +47,25 @@
 
 ## 1. One-page summary
 
-*Guide: if someone reads only this section, they should understand the game, who it's for and why it's worth making. Fill it in first, and keep it to one screen.*
+✅ = decided by Zach. Every field approved 30 Nov 2026.
 
 | Field | Answer |
 |---|---|
 | **Title** | Bite Sized (working title) |
-| **Elevator pitch** (one sentence) | TBD |
-| **"X meets Y"** | TBD, e.g. *"[Game A]'s movement meets [Game B]'s structure"* |
-| **Genre / sub-genre** | TBD |
-| **Camera / perspective** | TBD (third-person, first-person, top-down, isometric, side-on 2.5D…) |
-| **Player count** | TBD (single-player, local co-op, online…) |
-| **Core loop** (one line) | TBD |
-| **Design pillars** | 1. TBD · 2. TBD · 3. TBD |
-| **Unique selling points** | TBD |
-| **Target audience** | TBD |
-| **Session length** | TBD (how long one typical sitting lasts) |
-| **Total game length** | TBD (hours to finish, and to 100%) |
-| **Tone / mood** | TBD |
-| **Art style** | ✅ 3D, hi-res / smooth. Specific look TBD. |
+| **Elevator pitch** (one sentence) | ✅ A frantic, storybook cooking game where you play an ordinary-sized human running a kitchen for colossal giants, and if they run out of food, you're on the menu. |
+| **"X meets Y"** | ✅ *Overcooked*'s kitchen chaos meets *Little Nightmares*' giant-scale dark fairy tale, in first person |
+| **Genre / sub-genre** | ✅ Co-op cooking / time-management game, with physics-based handling of giant ingredients |
+| **Camera / perspective** | ✅ First person, with the cook's hands visible |
+| **Player count** | ✅ Single-player, plus **online co-op** (2–4 players, planned via Steam lobbies and invites) |
+| **Structure** | ✅ Level-based shifts: handcrafted kitchens played as short timed shifts, scored with stars |
+| **Core loop** (one line) | ✅ Read a giant's order → haul giant ingredients → slice, cook and assemble at oversized stations → serve before the giant's hunger runs out → earn stars and unlock new kitchens and recipes |
+| **Design pillars** | ✅ 1. **Scale as an Obstacle** · 2. **Simple Controls, Physical Comedy** · 3. **The Pressure is On** (defined in [2.2](#22-design-pillars)) |
+| **Unique selling points** | ✅ Ingredients bigger than you, handled physically in first person · Hungry giants as the timer and the threat · Team-lifting feast-sized food in online co-op |
+| **Target audience** | ✅ Friend groups who play co-op chaos games (*Overcooked*, *PlateUp!*, *Lethal Company*), co-op streamers, and solo players who like cooking and time-management games. Ages 13+. |
+| **Session length** | ✅ One shift is 4–6 minutes; a typical sitting is 30–60 minutes |
+| **Total game length** | ✅ About 5–7 hours to finish the campaign; 12–15 hours for every star |
+| **Tone / mood** | ✅ Dark fairy tale: Grimm-style menace, eerie giants and real dread, played with gallows humour. Bloodless. |
+| **Art style** | ✅ 3D, hi-res / smooth. Storybook look: painterly textures, exaggerated proportions, candle- and fire-lit stone kitchens. |
 | **Platform** | ✅ Windows PC on Steam, **Steam Deck Verified** target |
 | **Engine** | ✅ Godot 4.7, Forward+, Jolt Physics |
 | **Performance** | ✅ 60 FPS on Steam Deck at 1280×800 |
@@ -73,9 +74,19 @@
 
 ### Elevator pitch (long form)
 
-*Guide: 3–5 sentences: who you play, what you do, where, why it's fun, and what makes it different. This becomes the base for the Steam short description.*
+✅ (Zach's pitch)
 
-TBD
+Bite Sized is a frantic, storybook cooking game where you play as an ordinary-sized human running a kitchen for colossal giants. Race against the clock to prepare feast-sized orders, heaving boulder-sized tomatoes into a guillotine slicer and dragging car-sized slices of sourdough into a roaring hearth. Keep the orders flying and your mistakes low, because if these hungry giants run out of food, you're on the menu.
+
+✅ Co-op line for the store page: *Cook alone, or bring up to three friends online to haul, slice and serve together, because some ingredients take more than one pair of hands.*
+
+**Steam short description** (300 characters max, ✅): *Cook for colossal giants in a frantic first-person kitchen. Heave boulder-sized tomatoes, drag car-sized bread into the hearth and keep the feast coming, alone or with friends online. If the giants go hungry, you're on the menu.*
+
+### Concept risks to know now
+
+- **Online co-op is the biggest scope item.** Syncing physics-driven giant ingredients across the network is one of the hardest things in multiplayer games. Prototype it in pre-production (by end of January 2027), before the rest of the game depends on it. See [19.5 Risks](#195-risks).
+- **First person** needs comfort options from the start: field-of-view slider, head-bob off, motion-blur off. These also count for the Steam Deck.
+- **Dark fairy tale** likely means a teen rating (around PEGI 12 / ESRB T). Keep threat and fail animations bloodless, and answer the Steam content survey to match.
 
 ---
 
@@ -91,11 +102,17 @@ TBD
 
 *Guide: 3–5 short phrases that define what the game is at its core. Every feature must support at least one pillar; if it supports none, cut it. Write what each pillar does and doesn't mean, so it can settle arguments.*
 
+✅ Approved 30 Nov 2026. Pillars and their meaning written by Zach.
+
 | Pillar | This means… | This does NOT mean… |
 |---|---|---|
-| 1. TBD | | |
-| 2. TBD | | |
-| 3. TBD | | |
+| 1. **Scale as an Obstacle** | Ingredients and tools aren't just items; they are heavy physics objects and terrain. A dropped cabbage blocks a doorway, a fallen loaf becomes a ramp, and the kitchen layout itself is shaped by giant-sized things. | Inventory slots or items that snap into your hands. Also not realistic simulation: weight is exaggerated to be fun to move, never tedious. |
+| 2. **Simple Controls, Physical Comedy** | Basic inputs: push, pull, throw, activate lever. The challenge and the laughs come from momentum, weight and chaotic kitchen contraptions (guillotines, catapults). | Complex controls, combos or precise aiming. If a task needs a new button, it should become a contraption instead. |
+| 3. **The Pressure is On** | The customer isn't a UI ticket icon on the screen; it's a looming, animated giant banging on the table, casting shadows and drooling over the kitchen. Its hunger is the timer. | Unreadable orders. What each giant wants and how long you have must still be clear at a glance, including on the Steam Deck's small screen: shown in the world (a giant holding up a slate, pointing, a menu chalkboard), with an optional HUD as an accessibility setting. |
+
+How the other decisions fit the pillars:
+- **Online co-op** is supported by pillar 2: more cooks means more momentum and more collisions. Solo must still be fully playable.
+- **The dark fairy-tale tone** is carried by pillar 3: the giant is the menace.
 
 ### 2.3 Player experience goals
 
@@ -118,9 +135,11 @@ TBD
 
 *Guide: 2–4 points that are genuinely different from comparable games. "You fight monsters" or "your character gets stronger" are not USPs, because nearly every game has them. A good test: could this point sell the game in a 5-second gif?*
 
-1. TBD
-2. TBD
-3. TBD
+✅ Approved 30 Nov 2026.
+
+1. **You're the small one.** Ingredients bigger than you (boulder tomatoes, car-sized bread) are heaved, dragged and rolled in first person into giant contraptions like a guillotine slicer and a roaring hearth. *Gif test: a tiny cook shoving a tomato the size of a boulder into a guillotine.*
+2. **The customers are the threat.** Giants are the timer: their growing hunger is shown on them, not just a bar. Let it run out and a giant comes for the cook.
+3. **Feast-sized co-op.** Some loads need two or more cooks, so online co-op turns into shouting "lift on three!".
 
 ### 2.5 What this game is NOT
 
@@ -713,8 +732,9 @@ TBD
 
 | Prototype | Question it answers | Done by |
 |---|---|---|
-| Core loop | Is the 30-second loop fun with grey boxes? | TBD |
-| TBD | | |
+| Core loop | Is hauling one giant ingredient through one station and serving one giant fun with grey boxes? | 31 Jan 2027 |
+| Co-op netcode | Can 2 players online carry, drop and process the same physics ingredient without glitches? | 31 Jan 2027 |
+| Scale and camera | Does first person sell the giant scale, and does it stay readable during a busy shift? | 31 Jan 2027 |
 
 ### 19.5 Risks
 
@@ -722,7 +742,8 @@ TBD
 |---|---|---|---|
 | 60 FPS on the Deck limits visuals | Medium | High | Profile the baseline scene on the Deck in January; follow the rendering defaults |
 | About 8 months of production is tight for 3D | High | High | Keep scope small; if the vertical slice slips past May, move the launch rather than cutting quality |
-| TBD | | | |
+| Online co-op with physics-driven ingredients is hard to sync and test, and adds bugs late | High | High | Build a 2-player netcode prototype (carry and drop a giant ingredient) by end of January 2027. Use GodotSteam lobbies with one player hosting, so no servers. If it isn't solid by the vertical slice, ship solo first and add co-op in a free update. |
+| First-person motion sickness | Medium | Medium | FOV slider, head-bob and motion-blur toggles from the first prototype |
 
 ### 19.6 Team and tools
 
@@ -775,7 +796,10 @@ TBD
 
 | # | Question | Needed by | Owner |
 |---|---|---|---|
-| 1 | What is the genre, camera and core loop? | 15 Dec 2026 | Zach |
+| 1 | ~~What is the genre, camera and core loop?~~ Answered 30 Nov 2026 (Section 1) | 15 Dec 2026 | Zach |
+| 4 | ~~Confirm the drafted Section 1 and 2 fields~~ Approved 30 Nov 2026 | 15 Dec 2026 | Zach |
+| 5 | Online co-op model: Steam lobbies with one player hosting (planned), and how physics objects are synced | End of Jan 2027 (netcode prototype) | Zach |
+| 6 | Does the Next Fest demo include online co-op? | 30 Jun 2027 | Zach |
 | 2 | Native Linux build, or Windows build through Proton only? | Before the first Deck test (Jan 2027) | Zach |
 | 3 | Launch languages? | 30 Apr 2027 | Zach |
 
@@ -790,6 +814,12 @@ TBD
 | 29 Nov 2026 | 60 FPS on the Deck; 4 GB RAM + 3 GB VRAM; loads under 10 s; install under 10 GB | Performance budget review |
 | 29 Nov 2026 | Full 1.0 launch week of 8 Nov 2027 with an October 2027 Next Fest demo | Release timeline review |
 | 29 Nov 2026 | Launch Steam features: achievements, Cloud, Steam Input, Rich Presence | Steam features review |
+| 30 Nov 2026 | Concept: frantic storybook cooking game, a human cooking for colossal giants | Zach's pitch |
+| 30 Nov 2026 | First person, with the cook's hands visible | Sells the scale best (looking up at giants and giant food); in online co-op each player has their own screen, so no split screen |
+| 30 Nov 2026 | Single-player plus online co-op (2–4 players) | Co-op is central to the genre and to streamers. Accepted as the biggest scope risk; netcode is prototyped first. |
+| 30 Nov 2026 | Level-based shifts with star scores | Proven structure for the genre; easy to cut a demo from |
+| 30 Nov 2026 | Dark fairy-tale tone, bloodless | Distinctive mood that fits the "you're on the menu" threat |
+| 30 Nov 2026 | Pillars: Scale as an Obstacle; Simple Controls, Physical Comedy; The Pressure is On | Zach's rewrite. Every feature must support at least one. |
 
 ---
 
@@ -798,6 +828,10 @@ TBD
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 29 Nov 2026 | Document created from common GDD structures; decided items pre-filled from CONVENTIONS.md and RELEASE_PLAN.md |
+| 0.2 | 30 Nov 2026 | Section 1 filled in from Zach's pitch and concept decisions; pillars and USPs drafted in Section 2; concept risks, open questions and decisions logged |
+| 0.3 | 30 Nov 2026 | Approved: X meets Y, genre, core loop, USPs, audience, session and game length, store co-op line and short description. Pillars and art style still in review. |
+| 0.4 | 30 Nov 2026 | Design pillars replaced with Zach's: Scale as an Obstacle; Simple Controls, Physical Comedy; The Pressure is On |
+| 1.0 | 30 Nov 2026 | Concept approved: every Section 1 field confirmed, including the art style and the pillars' "does NOT mean" column |
 
 ---
 
