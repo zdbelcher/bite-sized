@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Sections 1–6 approved, plus the economy (9) and story premise (12); other sections TBD |
-| **Version** | 1.5 |
+| **Status** | Sections 1–7 approved, plus the economy (9) and story premise (12); other sections TBD |
+| **Version** | 1.6 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -316,7 +316,7 @@ The Golden Goose runs the inn's restaurant from her perch at the door. She is th
 |---|---|
 | A new order comes in | Calls out which giant wants what |
 | An order is running late | Warns that the giant is getting hungry |
-| A giant is about to grab | Gives the last warning before "you're on the menu" |
+| A giant is about to chase | Gives the last warning before "you're on the menu", then calls out who it's after |
 | A dish is served | Says whether it was good or what went wrong |
 | A shift boost is worth getting | Says where it is |
 | The shift ends | Gives the result: stars, then the cook's pay |
@@ -374,16 +374,17 @@ A shift starts with the giants stomping in and taking their seats. Orders begin 
 
 *Guide: how does the player fail, what does failure cost them, and how fast do they get back into play? Fast retries suit skill-based games.*
 
-**"You're on the menu":** each giant has a hunger level, shown on the giant itself (drooling, banging the table, glaring down). If it peaks, the giant reaches into the kitchen and **grabs a cook**.
+**"You're on the menu":** each giant has a hunger level, shown on the giant itself (drooling, banging the table, glaring down). If it peaks, the giant leaves its seat and **chases a cook through the inn**. The cook can parkour away from its grabs (sprint, slide under furniture, wall-run, grapple out of reach). The chase lasts until the giant **catches a cook** or **food is served to its platter** (✅ updated 30 Nov 2026, see 7.2).
 
 | Situation | What happens | Cost to player | Time to retry |
 |---|---|---|---|
 | Wrong, burnt or dropped dish | The giant rejects it (spits it out, or it splats on the floor and becomes an obstacle) | Lost pay for that dish, and lost time | None: keep playing |
-| A giant's hunger peaks | The giant snatches the nearest cook and dangles them over its mouth: a dark storybook moment, bloodless. The cook escapes after a few seconds (dropped down a chute back into the kitchen). The giant's hunger resets partway. | One of the shift's **3 grabs** used; the cook is out of play for about 10 seconds; the Goose docks some pay | Back in about 10 seconds |
+| A giant's hunger peaks | **The chase:** the giant stomps after the nearest cook, grabbing at them. Serving food to its platter ends the chase; the giant sits back down and eats. | None if the cooks escape: only the time and the panic | None: keep playing |
+| A chasing giant catches a cook | The giant dangles the cook over its mouth: a dark storybook moment, bloodless. The cook escapes after a few seconds (dropped down a chute back into the kitchen). The giant's hunger resets partway and it returns to its seat. | One of the shift's **3 grabs** used; the cook is out of play for about 10 seconds; the Goose docks some pay | Back in about 10 seconds |
 | Third grab in a shift | **Shift failed.** Short dark storybook ending: the giants close in, then the page turns. | No stars and **no pay** for the shift. The debt never grows, so failing only costs time. | Instant restart: one button, under 5 seconds |
 | Timer runs out | **Shift complete**: stars and pay | – | – |
 
-In co-op, a grabbed cook is out for a moment while teammates scramble. That's tension, and good for clips.
+In co-op, one cook leads the giant on a chase while teammates rush the dish to its platter, and a grabbed cook is out for a moment while teammates scramble. That's tension, and good for clips. Solo, the cook has to escape and serve at the same time.
 
 ### 4.7 Game modes
 
@@ -401,7 +402,7 @@ No separate endless or versus mode (see anti-goals).
 |---|---|
 | Difficulty philosophy | One designed difficulty. Stars are the skill ladder: 1 star is achievable for most players, 3 stars is for masters. Assist options make it easier without a separate "easy mode". |
 | Difficulty curve | Each area introduces one new contraption, hazard or movement challenge (e.g. rafters to grapple across), teaches it in its first shift, then combines it with earlier ones. Within an area, later shifts add more giants and faster hunger. Movement mastery makes shifts easier, so skilled movers earn 3 stars sooner. The Goose's upgrades are a soft difficulty option: players who struggle can buy help, at the cost of paying the debt later. |
-| Difficulty options | Slower hunger · more grabs allowed per shift · "storybook mode" where giants never grab · optional on-screen order HUD (pillar 3's accessibility setting) · auto-sprint · grapple aim assist. Comfort: FOV slider, camera shake and head-bob off, motion blur off. Co-op scales with player count. See [Accessibility](#16-accessibility). |
+| Difficulty options | Slower hunger · more grabs allowed per shift · "storybook mode" where giants never chase or grab · slower chasing giants · optional on-screen order HUD (pillar 3's accessibility setting) · auto-sprint · grapple aim assist. Comfort: FOV slider, camera shake and head-bob off, motion blur off. Co-op scales with player count. See [Accessibility](#16-accessibility). |
 
 ---
 
@@ -458,7 +459,7 @@ Movement is pillar 4: it must feel fast, responsive and fun to chain. The number
 
 ### 5.3 Health, stats and states
 
-There is **no health bar**. The cook can't be hurt; the only danger is being grabbed by a hungry giant (4.6).
+There is **no health bar**. The cook can't be hurt; the only danger is being chased and grabbed by a hungry giant (4.6, 7.2).
 
 | Stat / state | Range / values | Notes |
 |---|---|---|
@@ -467,6 +468,7 @@ There is **no health bar**. The cook can't be hurt; the only danger is being gra
 | Hauling (heavy) | Slow walk, ground only | Ends when the item is let go of |
 | Team-hauling | Faster walk, ground only | Two or more cooks gripping the same heavy item |
 | Greased | Faster, longer slides | For the rest of the shift, after a lard run |
+| Chased | Full movement | A hungry giant is after this cook (7.2). Shown clearly: the giant's shadow, its footsteps, the Goose's call. |
 | Grabbed | Out of play for about 10 s | The giant dangles the cook, who then drops back into the kitchen through a chute. In co-op, the cook watches teammates while out. |
 | Upgrades | Permanent changes to grapple range, reel speed, slide, grip and contraptions | Bought from the Goose (9.1). They change the starting values above. |
 
@@ -512,7 +514,7 @@ Every verb in 4.1 is an ability, and **all of them are available from the start*
 
 | Ability | Unlocked when | Input action | Effect | Limits (cooldown / cost / charges) | Supports pillar | Data |
 |---|---|---|---|---|---|---|
-| Giant's grab | A giant's hunger peaks (4.6) | AI | The giant reaches in and snatches the nearest cook, who is out for about 10 s. Its hunger resets partway | Clear warning first (the giant's body and the Goose's last call). A cook who is mid-air or behind cover can dodge it (to test). 3 grabs fail the shift | 3 | `resources/giants/….tres` (one per giant type) |
+| Giant's chase and grab | A giant's hunger peaks (4.6) | AI | The giant leaves its seat and chases a cook through the inn, grabbing at them. A caught cook is out for about 10 s, and the giant's hunger resets partway | Clear warning first (the giant's body and the Goose's call). Each grab has a visible wind-up the cook can parkour away from. The chase ends when food is served to its platter. 3 grabs fail the shift | 3, 4 | `resources/giants/….tres` (one per giant type) |
 
 ### 6.1 Ability interactions
 
@@ -532,11 +534,13 @@ These combinations are where the skill and the clips come from. Each one is test
 | Spilled or rejected food | Becomes terrain: jump on it, wall-run along it, or slide into it | Mistakes change the level (pillar 1) |
 | Throw into a contraption | A well-aimed throw lands food straight in the hearth or under the guillotine | Saves the walk; a skill shot |
 | Grapple a lever from range *(to test)* | The hook pulls a contraption's lever from a distance | Faster contraptions without a new verb |
-| Grapple onto a giant's arm or sleeve *(to test)* | Ride the giant's arm as it moves, or escape a grab | Very "scale as an obstacle", but must not become fighting the giants (anti-goal) |
+| Grapple onto a giant's arm or sleeve *(to test)* | Ride the giant's arm as it moves, or escape a grab during a chase | Very "scale as an obstacle", but must not become fighting the giants (anti-goal) |
 
 ---
 
 ## 7. Mechanics and systems
+
+✅ Approved 30 Nov 2026, including the giant chase (7.2). All numbers are starting values, tuned in prototypes and playtests.
 
 *Guide: one sub-section per system. For each, give its rules, the main tuning values, and which pillar it supports. Only document systems that actually exist in this game; delete the rest.*
 
@@ -544,37 +548,122 @@ These combinations are where the skill and the clips come from. Each one is test
 
 | System | Description | Pillar | Priority (Must / Should / Could) |
 |---|---|---|---|
-| Movement | TBD | | Must |
-| TBD | | | |
+| Movement | Run, sprint, slide, jump and double jump, wall-run, grapple (5.1, 6) | 4 | Must |
+| Grab, haul and throw | Physics-based handling of small and heavy ingredients, including team-hauling (7.3) | 1, 2 | Must |
+| Contraptions | Guillotine, hearth, catapult and later ones that process ingredients (7.3) | 2 | Must |
+| Orders and the Golden Goose | Orders are created, called out and chalked onto the magic chalkboard; the Goose reacts to events (4.2) | 3 | Must |
+| Giants: hunger, chases and grabs | Each giant's hunger rises over time and drops when fed; at its peak, the giant chases a cook through the inn until it catches one or is served (7.2, 7.4) | 3, 4 | Must |
+| Shift flow and scoring | Timer, pay per dish, speed tips, mistakes, stars, the 3-grab fail state (7.7) | 3 | Must |
+| Online co-op | 2–4 friends through Steam invites; shared shift and group debt run (4.7) | All | Must |
+| Save system | Solo campaign and co-op runs, Steam Cloud (7.6) | – | Must |
+| Debt, money and upgrades | Pay the debt to open areas, or buy the Goose's upgrades (9) | – | Must |
+| Ping | Mark things for teammates (6) | 2, 3 | Must |
+| Camera and comfort | First-person camera, FOV, comfort toggles (5.2, 16) | 4 | Must |
+| Shift boosts | The lard run (4.1.1); more boosts later | 4, 3 | Should |
+| Achievements and Rich Presence | Steam achievements (9.4) and "Shift 3 in the cellar" status | – | Should |
+| Cosmetics | Hats and aprons from the Goose | – | Could |
 
 ### 7.2 Combat (if any)
 
-TBD: attacks, damage model, hit feedback, invulnerability frames, targeting.
+**No combat.** There is no fighting and no health (anti-goal: no fighting the giants). The only threat is a hungry giant, and the cook's defence is movement.
+
+#### The giant chase
+
+When a giant's hunger peaks, it leaves its seat and **chases a cook around the inn**. The cook **parkours away from its grabs**. The chase lasts until either:
+- **the giant catches a cook:** the cook is grabbed (4.6), and the giant goes back to its seat with its hunger reset partway, or
+- **food is served to the giant's platter:** the giant sits back down and eats. A wrong or burnt dish counts as food here, but only buys a few seconds: the giant sits down, spits it out and, still at peak hunger, starts a new chase. It earns no pay.
+
+| Rule | Starting value (tuned in the movement prototype) |
+|---|---|
+| Warning | The giant's last hunger stage, then the Goose calls who it's after. About 2 s before it moves. |
+| Target | The nearest cook when the chase starts. In co-op, the giant switches to a closer cook if one gets in its way. |
+| Giant speed | Slower than a sprinting cook (about 8 m/s against 10 m/s), but each step covers a lot of ground and its reach is huge |
+| Grabs | Each grab has a clear wind-up (a shadow on the floor, the hand drawing back) of about 0.6 s. Escapes: slide under a table, wall-run out of reach, double jump over the hand, grapple up to the rafters. |
+| Safe spots | None permanent. The giant can reach anywhere it can see, so the cook has to keep moving. |
+| Carrying during a chase | A cook carrying a small item can still serve it mid-chase. A cook hauling something heavy is slow and easy to catch. |
+| Hunger | Stays at its peak during the chase; other giants keep getting hungrier. |
+
+Why it works: the chase turns the fail state into the movement show (pillar 4), keeps the giants as a looming threat (pillar 3) and makes the inn's furniture matter (pillar 1). In co-op, one cook can lead the giant away while the others cook. Solo, the cook has to escape and serve at the same time.
 
 ### 7.3 Physics interactions
 
 *Guide: what the player can push, break, carry or throw. Jolt physics is cheap, but every active body counts against the 3 ms physics budget.*
 
-TBD
+Pillar 1 lives here: ingredients are real physics objects and terrain. Nothing snaps into the cook's hands.
+
+| Object class | Examples | Physics | What the cook can do |
+|---|---|---|---|
+| Small ingredient | Bread roll, onion, sausage | Light rigid body | Lift, carry at full speed, throw, yank with the grapple |
+| Heavy ingredient | Boulder tomato, cheese wheel, sourdough loaf | Heavy rigid body; rolls or slides depending on shape | Drag, push, roll or shove; team-haul; slides on slopes and grease |
+| Prepared food | Tomato slices, toasted bread | Rigid bodies (small or heavy by size) | Same as raw ingredients |
+| Spilled or rejected food | A dropped tomato, a spat-out dish | Becomes a **static obstacle** after it settles | Jump on it, wall-run along it; it is cleared at the end of the shift (or by a contraption, to test) |
+| Contraption parts | Guillotine blade, hearth door, catapult arm | Animated, not simulated | Trigger with `activate` (or the grapple, to test) |
+| Inn furniture | Tables, chairs, shelves, barrels | Static | Terrain: wall-run, grapple, slide under |
+
+**Contraptions process food by swapping it**, not by simulating it. The guillotine replaces a whole tomato with pre-made slices; the hearth moves food through raw → cooked → burnt on a timer. This is cheaper and easier to read than real mesh cutting.
+
+**Physics budget rules** (3 ms on the Steam Deck):
+- At most **about 40 awake ingredient bodies** at once. Bodies at rest go to sleep.
+- Spilled food turns static once it settles.
+- Simple collision shapes only (spheres, boxes, capsules), never mesh colliders on moving food.
+- In co-op, **the host simulates the physics** and clients receive the results (to be confirmed by the netcode prototype, open question 5).
 
 ### 7.4 AI
 
-TBD: enemy behaviour states (idle, patrol, chase, attack, flee), perception, and difficulty scaling.
+There are no enemies that hunt the cook. There are two AI characters: the giants and the Golden Goose.
+
+**Giants**
+
+| State | What the giant does | Moves to |
+|---|---|---|
+| Arriving | Stomps in and sits down (the 5-second intro) | Waiting |
+| Waiting | Has an order; hunger rises over time | Hungry, or Eating when served |
+| Hungry (2–3 stages) | Drools, bangs the table, glares down into the kitchen. Each stage is clearer and louder | Eating when served, or Chasing at the peak |
+| Chasing | Leaves its seat and stomps after its target cook through the inn, grabbing at them with clear wind-ups (7.2) | Eating when its order is served, Rejecting when other food is served, or Grabbing when it catches a cook |
+| Eating | Eats the dish; hunger drops; pays | Waiting (next order) or Leaving |
+| Rejecting | Spits out a wrong or burnt dish, which splats into the kitchen | Waiting (hunger keeps rising), or Chasing again after a few seconds if at peak hunger |
+| Grabbing | Dangles the caught cook over its mouth, then drops them down the chute | Back to its seat: Waiting, with hunger reset partway |
+| Leaving | Stands up and goes at the end of the shift | – |
+
+- **Perception:** the giant knows where cooks are and what's on its platter. During a chase it tracks its target by sight: breaking line of sight (under a table, up into the rafters) makes it search for a moment.
+- **Navigation:** the giant moves through the inn's open spaces on its own large-scale navigation mesh and reaches down or across into spaces it can't fit through. Cooks can always escape through gaps too small for it.
+- **Tuning per giant type:** hunger rate, number of hunger stages, chase speed, grab reach and wind-up, order types. Stored in `resources/giants/….tres`.
+- **Difficulty scaling:** later shifts add giants and faster hunger. In co-op, orders and giants scale with the number of cooks. Assist options slow hunger, slow chasing giants or turn off chases and grabs (4.8).
+
+**The Golden Goose** is not a moving AI. She is a callout system: game events (new order, hunger stage, chase started, dish served, boost available) queue her short lines, with priorities so she never talks over herself (4.2).
 
 ### 7.5 Items, pickups and collectibles
 
 | Item | Effect | Where found | Notes |
 |---|---|---|---|
-| TBD | | | |
+| Ingredients | Raw material for orders | Larder shelves, cellar, rafters, sacks; each area has its own spots | Respawn at their spots, so a shift can't run out |
+| Dishes | One or two prepared ingredients on a giant's platter | Made by the cooks | Some dishes combine two prepared ingredients |
+| Lard barrel | Starts the lard run shift boost (4.1.1) | Off the main route: cellar, larder, top of a shelf | One per shift |
+| Money (coins) | Pay and tips | Not a pickup: paid automatically when a dish is served | Shown at the end of the shift |
+
+No collectibles at launch: no grinding, and the shifts stay focused on cooking. Hidden extras (for example, the Goose's lost recipe pages) are a could-have.
 
 ### 7.6 Save system
 
 | Field | Answer |
 |---|---|
-| Save type | TBD (checkpoints, manual save, autosave, save slots) |
-| What is saved | TBD |
-| Location | ✅ `user://` only, synced with Steam Cloud (Auto-Cloud) |
-| Suspend / resume | Must survive the Steam Deck being put to sleep mid-play |
+| Save type | **Autosave** after every shift and after every purchase or debt payment at the Goose's perch. No mid-shift saves (shifts are 4–6 minutes). One solo campaign save, plus one save for each co-op run. |
+| What is saved | Debt left, money, upgrades bought, stars and best pay for each shift, areas opened, story pages seen, cosmetics. Settings are saved separately, so they apply to every save. A save version number allows later updates to upgrade old saves. |
+| Location | ✅ `user://` only, synced with Steam Cloud (Auto-Cloud). A co-op run is stored on the host's computer (4.7). |
+| Suspend / resume | Must survive the Steam Deck being put to sleep mid-play. Solo: the game pauses on sleep and resumes where it was. Co-op: if the connection is lost, the shift ends without pay and the run is kept. |
+
+### 7.7 Shift flow and scoring
+
+| Rule | Starting value (tuned in playtests) |
+|---|---|
+| Shift length | 4–6 minutes, set per shift |
+| Pay per dish | Set per dish; harder dishes pay more |
+| Speed tip | Extra pay when a dish is served while the giant is still in its first hunger stage |
+| Mistakes | A wrong, burnt or dropped dish earns nothing; the ingredients and time are lost |
+| Chases | No cost if the cooks escape, apart from lost time. A chase that ends with the order served earns the dish's pay but no speed tip. |
+| Grabs | 3 per shift (more with the assist option). Each grab docks some pay. The third fails the shift with no pay. |
+| Stars | 1–3 stars from the shift's total pay, against thresholds set per shift. More stars add a pay bonus. |
+| Co-op | Pay goes into the group's shared purse. Thresholds scale with the number of cooks. |
 
 ---
 
@@ -1083,6 +1172,8 @@ TBD
 | 30 Nov 2026 | Player character: the Cook, unnamed and silent; the giants' world is about 15 times human scale (human 1.75 m, giant about 26 m) | Matches the pitch (boulder-sized tomato, car-sized bread) and gives level design one set of numbers |
 | 30 Nov 2026 | Movement and camera starting values (run 7 m/s, sprint 10 m/s, slide 13 m/s, grapple 35 m, FOV 90°, slider 70–120°); no health bar, only grabs | Starting point for the movement prototype; tuned values replace them |
 | 30 Nov 2026 | Abilities: every verb is available from the start and maps to one Input Map action (wall-run is automatic); upgrades improve abilities but never unlock them; the giant's grab is the only enemy ability | Keeps controls simple (pillar 2) and nothing core behind money. Grappling levers, grappling onto giants and dodging a grab are to be tested in the prototype. |
+| 30 Nov 2026 | Giant chase: a giant at peak hunger chases a cook around the inn, and cooks parkour away from its grabs. The chase lasts until it catches a cook or food is served to its platter. Updates 4.6, 5.3 and 6. | Zach. Turns the fail state into a movement showcase (pillars 3 and 4). |
+| 30 Nov 2026 | Mechanics: no combat; contraptions swap food rather than simulate cutting; spilled food turns static; at most about 40 awake ingredient bodies; host-simulated physics in co-op (to confirm); autosave after each shift and purchase, never mid-shift; one solo save plus one per co-op run; stars from total pay | Fits the 3 ms physics budget on the Steam Deck and keeps saves simple |
 
 ---
 
@@ -1100,6 +1191,7 @@ TBD
 | 1.3 | 30 Nov 2026 | Section 4 approved: Titanfall-style movement and grappling hook, lard-run shift boosts, the Golden Goose as boss with a magic chalkboard, a giant-scale inn with a restaurant, and the debt (pay or upgrade, payments open areas, freedom ending, group debt per co-op run). Pillar 4 added, pillar 2 reworded; Sections 9 and 12 partly filled in. |
 | 1.4 | 30 Nov 2026 | Section 5 approved: the Cook (unnamed, silent, meat-hook grapple), 15× giant scale, starting movement values, first-person camera and comfort options, states with no health bar |
 | 1.5 | 30 Nov 2026 | Section 6 approved: abilities with Input Map action names, limits, pillars and data files; ability interactions, with three ideas marked to test |
+| 1.6 | 30 Nov 2026 | Section 7 approved: system list, the giant chase (parkour away from grabs until caught or served), physics rules and budget, giant and Goose AI, items, save system, and new 7.7 shift scoring. Sections 4.2, 4.6, 4.8, 5.3 and 6 updated for the chase. |
 
 ---
 
