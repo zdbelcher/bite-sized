@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Concept and vision approved (Sections 1–2); later sections TBD |
-| **Version** | 1.1 |
+| **Status** | Sections 1–3 approved (concept, vision, audience and market); later sections TBD |
+| **Version** | 1.2 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -165,36 +165,65 @@ How the other decisions fit the pillars:
 
 ### 3.1 Player profile
 
+✅ Approved 30 Nov 2026.
+
 | Field | Answer |
 |---|---|
-| Primary audience | TBD (e.g. "PC and Deck players who like short, skill-based 3D action games") |
-| Secondary audience | TBD |
-| Age rating target | TBD (guides the Steam content survey) |
-| Experience level | TBD (genre newcomers, genre veterans, both) |
-| Play context | TBD (short handheld sessions on Deck? long desk sessions?) |
-| Player motivations | TBD (mastery, completion, story, relaxation, creativity, competition) |
+| Primary audience | Friend groups of 2–4 on PC who play online co-op chaos games together (*Lethal Company*, *R.E.P.O.*, *Overcooked*), usually on a Discord call. Roughly ages 16–30. Co-op streamers and YouTubers are part of this group and the main way the game will be discovered. |
+| Secondary audience | Solo players of cooking and time-management games who want something stranger; fans of dark storybook worlds (*Little Nightmares*); Steam Deck players playing solo shifts. |
+| Age rating target | Teen: around ESRB T / PEGI 12 (fantasy menace and peril, no blood). Answer the Steam content survey to match. |
+| Experience level | Both: four simple inputs make it easy to pick up for newcomers, and three-starring every shift challenges genre veterans. |
+| Play context | Evening online sessions with friends on PC, 1–2 hours. Short solo sessions on the Steam Deck: one to three shifts. |
+| Player motivations | 1. Laughing with friends (social chaos) · 2. Mastery (beating star scores) · 3. Completion (every star, achievements) |
 
 ### 3.2 Comparable games
 
-*Guide: 4–6 games on Steam your players already love. Look at their price, review count and tags: they show what the market expects, and give a rough idea of sales potential.*
+✅ Approved 30 Nov 2026. Data as of 30 Nov 2026: price and release from the Steam store (US, full price); review counts and ownership from SteamSpy, which are approximate.
 
 | Game | Year | Price | Steam reviews | What we take from it | How we differ |
 |---|---|---|---|---|---|
-| TBD | | | | | |
-| TBD | | | | | |
-| TBD | | | | | |
+| *Overcooked! 2* | 2018 | $24.99 | ~63,000, 91% positive | Short timed shifts, star scores, kitchen hazards, "lift on three" co-op chaos | First person instead of top-down; ingredients are heavy physics objects, not icons; customers are a visible threat |
+| *PlateUp!* | 2022 | $19.99 | ~19,500, 94% | Cooking co-op that also works solo; strong replay hook | Handcrafted kitchens, not procedural; no restaurant building or management between shifts |
+| *R.E.P.O.* | 2025 | $9.99 | ~358,000, 96% | First-person co-op physics hauling of heavy objects, with monsters as the threat. Physics comedy made it a streaming hit. | Cooking and serving instead of scavenging; storybook fantasy instead of horror; a structured campaign with star scores |
+| *Lethal Company* | 2023 | $9.99 | ~412,000, 97% | Online co-op with friends, real dread played for laughs, a low price that friend groups buy together | Not horror and not procedural; the threat is the customer you have to feed, not a monster you run from |
+| *Little Nightmares II* | 2021 | $29.99 | ~51,000, 93% | Dark storybook tone, a small human dwarfed by grotesque giants, menace without gore | Fast co-op cooking game, not a slow single-player puzzle-platformer |
+| *Human: Fall Flat* | 2016 | $19.99 | ~177,000, 95% | Simple controls plus wobbly physics equals comedy; huge on YouTube | Timed cooking goals instead of puzzles; first person; the giants supply the pressure |
+
+What the comparables show:
+- **Online co-op plus physics comedy is very strong on Steam right now.** *R.E.P.O.* and *Lethal Company* each have over 350,000 reviews, mostly from friend groups and streamers.
+- **Successful co-op games are often cheap ($9.99)**, because each friend in a group has to buy a copy. Weigh this when setting the price (board task due 25 Oct 2027).
+- **These are the genre's biggest hits, not typical results.** Use them for what players expect, not for sales forecasts.
 
 ### 3.3 Market positioning
 
-*Guide: one paragraph on where Bite Sized fits: what gap it fills, and why players of the comparable games would wishlist it.*
+✅ Cooking co-op games are top-down and cute (*Overcooked*, *PlateUp!*). The first-person physics co-op hits (*R.E.P.O.*, *Lethal Company*) are horror games about scavenging. Bite Sized sits in the gap between them: the clear goals and star-score structure of a cooking game, the first-person physics comedy that friend groups and streamers love, and a dark storybook look that stands out in screenshots. The hook works in a five-second clip, because a tiny cook shoving a boulder-sized tomato into a guillotine while a giant drools overhead needs no explanation. Players of *Overcooked* get a fresh perspective on a genre they know. Players of *R.E.P.O.* get the same chaos with a new goal and no horror.
 
-TBD
+Price: the comparables sell for $9.99–$29.99. Bite Sized's expected range is **$9.99–$19.99**, decided by 25 Oct 2027.
 
 ### 3.4 Draft Steam tags
 
-*Guide: Steam allows up to 20 tags; the first few matter most for discovery. Copy tags from the comparable games that fit.*
+✅ Approved 30 Nov 2026. In priority order, because the first tags matter most for discovery. All are taken from the comparables' tags. Check each one against the Steamworks tag list when setting up the store page.
 
-TBD
+1. Cooking
+2. Online Co-Op
+3. Physics
+4. First-Person
+5. Funny
+6. Co-op
+7. Time Management
+8. Dark Comedy
+9. Dark Fantasy
+10. Multiplayer
+11. Singleplayer
+12. Comedy
+13. Action
+14. Atmospheric
+15. Stylized
+16. 3D
+17. Fantasy
+18. Indie
+
+Two of Steam's 20 tag slots are left free for later, for example a tag players commonly apply after launch.
 
 ---
 
@@ -833,6 +862,7 @@ TBD
 | 30 Nov 2026 | Dark fairy-tale tone, bloodless | Distinctive mood that fits the "you're on the menu" threat |
 | 30 Nov 2026 | Pillars: Scale as an Obstacle; Simple Controls, Physical Comedy; The Pressure is On | Zach's rewrite. Every feature must support at least one. |
 | 30 Nov 2026 | Anti-goals: no fighting giants, co-op with friends only (no public matchmaking or PvP), no local split-screen, no live service, solo works offline | Protects the launch date and cuts netcode and moderation work |
+| 30 Nov 2026 | Primary audience: online co-op friend groups and streamers; Teen rating target; expected price $9.99–$19.99 | Section 3 market review: the first-person physics co-op hits sell to friend groups at low prices |
 
 ---
 
@@ -846,6 +876,7 @@ TBD
 | 0.4 | 30 Nov 2026 | Design pillars replaced with Zach's: Scale as an Obstacle; Simple Controls, Physical Comedy; The Pressure is On |
 | 1.0 | 30 Nov 2026 | Concept approved: every Section 1 field confirmed, including the art style and the pillars' "does NOT mean" column |
 | 1.1 | 30 Nov 2026 | Section 2 approved: high concept, ranked experience goals (MDA), experience goal sentence, anti-goals |
+| 1.2 | 30 Nov 2026 | Section 3 approved: player profile, six comparable games with Steam data, market positioning, expected price range, draft Steam tags |
 
 ---
 
