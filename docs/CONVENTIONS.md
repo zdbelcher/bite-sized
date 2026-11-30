@@ -34,7 +34,7 @@ What this means for development:
 - **Profile at 1280×800.** Performance on a desktop at 1080p doesn't predict Deck performance.
 - **RAM and VRAM come from the same 16 GB**, so budget them together.
 - **Every action must work on a gamepad**, and UI text must be readable on a 7-inch screen.
-- **Linux build:** Godot can export a native Linux build, which avoids running the Windows build through Proton. Decide this when setting up exports.
+- **Linux build:** ✅ decided 30 Nov 2026: no native Linux build. The Steam Deck runs the Windows build through Proton. Compare the Direct3D 12 and Vulkan drivers under Proton in the first Deck test.
 
 ## Steam Deck Verified
 
@@ -47,7 +47,7 @@ Bite Sized aims for **Steam Deck Verified**. Valve tests four areas:
 | Text entry | Text entry brings up an on-screen keyboard | Avoid text entry where possible. If needed (e.g. save names), open Steam's on-screen keyboard through GodotSteam. |
 | Display | Runs at 1280×800 or 1280×720 by default, with readable text | **Smallest UI text: 18 px at the 1920×1080 base resolution.** That scales to 12 px on the Deck, Valve's recommended size. Never below 14 px (9 px on the Deck, Valve's hard minimum). |
 | Seamlessness | No launcher, or one that works with a gamepad; no warnings about unsupported hardware | Boot straight into the game. Launch fullscreen at the screen's native resolution by default. |
-| System support | Runs on SteamOS (Proton or a native Linux build); no unsupported anti-cheat or middleware | Test every milestone build on a Deck or with Proton. |
+| System support | Runs on SteamOS through Proton (no native Linux build); no unsupported anti-cheat or middleware | Test every milestone build on a Deck or with Proton. |
 
 Valve can change these criteria, so check the current Steamworks "Steam Deck compatibility review" docs before submitting.
 

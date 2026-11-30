@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | All sections approved (30 Nov 2026); open questions in 21.1 |
-| **Version** | 2.0 |
+| **Status** | All sections approved (30 Nov 2026); one open question left (co-op netcode, 21.1) |
+| **Version** | 2.1 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -72,7 +72,7 @@
 | **Platform** | ✅ Windows PC on Steam, **Steam Deck Verified** target |
 | **Engine** | ✅ Godot 4.7, Forward+, Jolt Physics |
 | **Performance** | ✅ 60 FPS on Steam Deck at 1280×800 |
-| **Business model** | ✅ Premium, full 1.0 release. Price TBD. |
+| **Business model** | ✅ Premium, full 1.0 release. Planned price $14.99 (confirmed by 25 Oct 2027). |
 | **Release** | ✅ Week of 8 November 2027, demo in Steam Next Fest October 2027 |
 
 ### Elevator pitch (long form)
@@ -391,7 +391,7 @@ In co-op, one cook leads the giant on a chase while teammates rush the dish to i
 | Mode | Description | In demo? | At launch? |
 |---|---|---|---|
 | Campaign (solo) | Every area and shift, played alone. Tuned so solo is fully winnable: contraptions such as carts, ramps and pulleys stand in for a second pair of hands. | ✅ First area, the kitchen (3 shifts) | ✅ |
-| Campaign (online co-op) | The same campaign with 2–4 friends through Steam invites. Orders and giants scale to the number of cooks. **The group works toward a unique group debt for that run** (✅ decided 30 Nov 2026): a co-op run is its own campaign, with its own debt, shared purse and progress, separate from each player's solo campaign. Details: the host's game stores the run (synced with Steam Cloud); the run can continue if a friend is missing; spending at the Goose's perch is proposed by any cook and confirmed by the host. | TBD (open question 6) | ✅ |
+| Campaign (online co-op) | The same campaign with 2–4 friends through Steam invites. Orders and giants scale to the number of cooks. **The group works toward a unique group debt for that run** (✅ decided 30 Nov 2026): a co-op run is its own campaign, with its own debt, shared purse and progress, separate from each player's solo campaign. Details: the host's game stores the run (synced with Steam Cloud); the debt is the same for every group size, and shift pay is balanced so any number of cooks earns about the same; the run continues with whichever friends join, as long as the host is there; spending at the Goose's perch is proposed by any cook and confirmed by the host. | ✅ If the netcode is solid by the vertical slice (31 May 2027); otherwise solo only. Final call 30 Jun 2027. | ✅ |
 | Tutorial | The first shifts double as the tutorial: one giant, one contraption, every verb taught by doing. Movement is taught first, on a route through the kitchen that is fun to repeat. | ✅ | ✅ |
 
 No separate endless or versus mode (see anti-goals).
@@ -744,7 +744,7 @@ No bosses to fight. Each area ends with a **set-piece shift**: a bigger, scripte
 | Resource | Sources | Sinks | Notes |
 |---|---|---|---|
 | **Money** (coins, name TBD) | Pay per dish served, speed tips, star bonus at the end of a shift. In co-op, pay goes into the group's shared purse for that run. | Debt payments (open areas; the last one ends the game); the Goose's upgrades | One currency only. No real-money purchases. |
-| **The debt** | Starts at a set amount; never grows | Debt payments | Sized so the campaign's shifts pay it off with some upgrades bought along the way, with no grinding |
+| **The debt** | Starts at a set amount (the price of the stolen golden egg); never grows. The same for solo and for every co-op group size. | Debt payments | Sized so the campaign's shifts pay it off with some upgrades bought along the way, with no grinding |
 
 Balance rules:
 - **Upgrades are an investment.** They make later shifts pay more, so buying some is never a trap.
@@ -889,7 +889,7 @@ Starting values from 5.1; they change when the movement prototype is tuned.
 
 | Field | Answer |
 |---|---|
-| Premise | ✅ An ordinary human owes a debt to the Golden Goose, who runs a giant-scale inn with a restaurant inside it. To pay it off, the human works in her kitchen, cooking for colossal, hungry giants. How the debt came about: TBD, explored during development. |
+| Premise | ✅ An ordinary human owes a debt to the Golden Goose, who runs a giant-scale inn with a restaurant inside it. To pay it off, the human works in her kitchen, cooking for colossal, hungry giants. **How the debt came about** (✅ decided 30 Nov 2026): the hungry cook snuck into the inn and stole one of the Golden Goose's golden eggs, and got caught. Now they work off the egg's price. The exact amount is set when the economy is balanced. |
 | Narrative importance | ✅ Light (see 2.3) |
 | Structure | ✅ Chapters, one per area of the inn, each opened by a debt payment |
 | Delivery | ✅ Illustrated storybook pages between areas; the Goose's direct calls during shifts; environmental details in the inn |
@@ -899,7 +899,7 @@ Starting values from 5.1; they change when the movement prototype is tuned.
 
 | Character | Role | Personality | Arc |
 |---|---|---|---|
-| **The cook** (player) | Works off the debt in the Goose's kitchen. In co-op, each player is a cook. | Silent (first person) | From indebted kitchen hand to free |
+| **The cook** (player) | Caught stealing a golden egg; works off its price in the Goose's kitchen. In co-op, each player is a cook. | Silent (first person) | From indebted kitchen hand to free |
 | **The Golden Goose** | Boss and owner of the inn's restaurant. Calls out orders, pays wages, takes debt payments, sells upgrades. | Direct; explored during development | TBD, explored during development |
 | **The giants** | The customers, the timer and the threat | Hungry, menacing, impatient; each with a distinct look and appetite | – |
 
@@ -1114,14 +1114,14 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | Engine | ✅ Godot 4.7 (GDScript, statically typed) |
 | Renderer | ✅ Forward+ (Direct3D 12 on Windows) |
 | Physics | ✅ Jolt Physics, 60 ticks/s, physics interpolation on |
-| Platforms | ✅ Windows 64-bit on Steam; Steam Deck Verified. Native Linux build TBD (open question 2). |
+| Platforms | ✅ Windows 64-bit on Steam; Steam Deck Verified. No native Linux build: the Steam Deck and Linux PCs run the Windows build through Proton (✅ decided 30 Nov 2026). |
 | Minimum spec | ✅ Steam Deck (Zen 2 4c/8t, RDNA 2 8 CU, 16 GB shared, 1280×800) |
 | Performance budget | ✅ 60 FPS / 16.6 ms; worst frame under 33 ms; RAM under 4 GB; VRAM under 3 GB; loads under 10 s; install under 10 GB |
 | Resolution | ✅ 1920×1080 base, scales to any screen; exported builds start fullscreen |
 | Steam features | ✅ Achievements, Steam Cloud, Steam Input, Rich Presence (GodotSteam 4.24, set up) |
 | Online co-op | ✅ Steam lobbies and Steam networking through GodotSteam, with one player hosting: no dedicated servers. The host runs the shift (giants, orders, physics); each player's own movement runs on their own computer so it feels instant. Details confirmed by the netcode prototype (open question 5). |
 | Saves | ✅ `user://` only (Steam Auto-Cloud). Rules in 7.6. |
-| Localization | TBD: launch languages decided by 30 April 2027 (open question 3) |
+| Localization | ✅ 9 launch languages: English, Simplified Chinese, Russian, Spanish (Latin America), Brazilian Portuguese, German, French, Japanese, Korean. Text only (the Goose speaks in honks with subtitles). |
 | Global systems (autoloads) | ✅ `SteamManager`, `DebugOverlay`. Planned: `GameManager` (shift flow), `SaveManager`, `NetworkManager` (co-op), `AudioManager`, `SceneLoader` |
 | Data-driven design | Tuning values in `.tres` resources under `resources/`: ✅ `abilities/`, `giants/`, `contraptions/`, `upgrades/`, `boosts/`, plus one resource per shift (orders, giants, timer, star thresholds) |
 | Version control | ✅ Git + GitHub (`zdbelcher/bite-sized`); Git LFS for binary assets (set up) |
@@ -1136,7 +1136,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | Field | Answer |
 |---|---|
 | Business model | ✅ Premium, full 1.0 release (no Early Access) |
-| Price | ✅ Recommended **$14.99**, in the middle of the approved $9.99–$19.99 range (3.2): enough for a 5–7 hour campaign, low enough for a friend group to buy 4 copies. Final decision by 25 October 2027. |
+| Price | ✅ **$14.99** (planned), in the middle of the approved $9.99–$19.99 range (3.2): enough for a 5–7 hour campaign, low enough for a friend group to buy 4 copies. Confirmed at the store page launch and by 25 October 2027. |
 | Launch discount | ✅ 10% for the first week (a common launch discount; Steam allows one at launch) |
 | Demo | ✅ Free demo in Steam Next Fest, October 2027. Demo content decided by 30 June 2027. |
 | Store page live | ✅ Mid-June 2027 ("Coming Soon") |
@@ -1149,7 +1149,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 
 | Field | Answer |
 |---|---|
-| Content | ✅ The kitchen, shifts 1–3 (4.7). Includes all movement, the guillotine and hearth, the lard run and the first chases. Solo for sure; co-op is open question 6. |
+| Content | ✅ The kitchen, shifts 1–3 (4.7). Includes all movement, the guillotine and hearth, the lard run and the first chases. Online co-op is included if the netcode is solid by the vertical slice (31 May 2027); otherwise the demo is solo. Final call 30 June 2027. |
 | Length | ✅ About 20–30 minutes; more for players chasing 3 stars |
 | Ending hook | ✅ After shift 3, the Goose takes the cook's first debt payment and unlocks the cellar door. A storybook page shows how much of the debt is left and the giants waiting below, then "Wishlist now". |
 
@@ -1190,7 +1190,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | More contraptions (catapult and others) | Should | 2 | Release build |
 | Steam achievements and Rich Presence | Should | – | Release build |
 | Storybook pages | Should | – | Release build |
-| Localization beyond English | Should | – | Release build (languages by Apr 2027) |
+| Localization: 8 languages beyond English | Should | – | Release build (text final by Sep 2027) |
 | Cosmetics (hats and aprons) | Could | – | Release build |
 | More shift boosts | Could | 4 | Release build |
 | The inn cat, hidden recipe pages | Could | – | Release build |
@@ -1238,7 +1238,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| 60 FPS on the Deck limits visuals | Medium | High | Profile the baseline scene on the Deck in January; follow the rendering defaults |
+| 60 FPS on the Deck limits visuals | Medium | High | Profile the baseline scene on the Deck in January; follow the rendering defaults. The Deck runs the Windows build through Proton, which translates Direct3D 12 to Vulkan: compare it with the Vulkan driver in that test, and switch the Windows driver to Vulkan if it runs better. |
 | About 8 months of production is tight for 3D | High | High | Keep scope small; if the vertical slice slips past May, move the launch rather than cutting quality |
 | Online co-op with physics-driven ingredients is hard to sync and test, and adds bugs late | High | High | Build a 2-player netcode prototype (carry and drop a giant ingredient) by end of January 2027. Use GodotSteam lobbies with one player hosting, so no servers. If it isn't solid by the vertical slice, ship solo first and add co-op in a free update. |
 | First-person motion sickness, made worse by fast slide/wall-run/grapple movement | High | Medium | FOV slider, head-bob, camera-shake and motion-blur toggles from the first prototype; playtest with people prone to motion sickness |
@@ -1246,15 +1246,15 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | Movement feels merely OK, which breaks a pillar | Medium | High | Movement prototype first; tune speed, momentum and grapple feel weekly; get movement-game fans into playtests early |
 | Giant chases feel unfair or the giant gets stuck | Medium | High | Chase prototype by February 2027; clear wind-ups and escape gaps in every room (11.4); the giant reaches rather than walks where it can't fit |
 | 22 hand-built shifts and 6 giant types are a lot of content for one developer | High | High | One shared inn kit and giant skeleton; build shifts from data resources; if needed, cut to 4 areas and about 18 shifts before cutting quality |
-| Art and audio need skills or help not yet on the team | Medium | High | Decide who makes the art and audio by end of January 2027 (open question 8) |
+| Art and audio need skills or help not yet on the team | Medium | High | Hybrid plan (19.6): contract the character art and music early, with assets from stores as a base. Budget set by end of January 2027. |
 
 ### 19.6 Team and tools
 
 | Role | Who | Notes |
 |---|---|---|
 | Design, programming, production | Zach | With Claude Code |
-| Art | TBD | (self, contractor, asset store?) Open question 8 |
-| Audio / music | TBD | Open question 8 |
+| Art | Zach + a contract character artist | ✅ Zach builds the inn kit and props from asset-store bases. A contractor makes the cook, the Goose, the giants and the Steam capsule art. |
+| Audio / music | A contract composer + sound libraries | ✅ Music by a contract composer; sound effects from libraries, edited by Zach. |
 | Playtesters | Friends first, then genre fans through Steam Playtest | See 20.1 |
 
 | Tool | Use |
@@ -1311,14 +1311,14 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 |---|---|---|---|
 | 1 | ~~What is the genre, camera and core loop?~~ Answered 30 Nov 2026 (Section 1) | 15 Dec 2026 | Zach |
 | 4 | ~~Confirm the drafted Section 1 and 2 fields~~ Approved 30 Nov 2026 | 15 Dec 2026 | Zach |
-| 5 | Online co-op model: Steam lobbies with one player hosting (planned), and how physics objects are synced | End of Jan 2027 (netcode prototype) | Zach |
-| 6 | Does the Next Fest demo include online co-op? | 30 Jun 2027 | Zach |
-| 7 | Co-op group runs: does the group debt scale with the number of cooks, and can a run continue when friends are missing? | Netcode prototype (Jan 2027) | Zach |
-| 2 | Native Linux build, or Windows build through Proton only? | Before the first Deck test (Jan 2027) | Zach |
-| 3 | Launch languages? | 30 Apr 2027 | Zach |
-| 8 | Who makes the art and the audio: Zach, a contractor or asset stores? | 31 Jan 2027 | Zach |
-| 9 | How did the cook end up in debt to the Golden Goose, and how much is the debt? | 30 Jun 2027 (store page and demo ending) | Zach |
-| 10 | Final price within $9.99–$19.99 ($14.99 recommended) | 25 Oct 2027 | Zach |
+| 5 | Online co-op model: Steam lobbies with one player hosting (planned), and how physics objects are synced. The only open question left. | End of Jan 2027 (netcode prototype) | Zach |
+| 6 | ~~Does the Next Fest demo include online co-op?~~ Answered 30 Nov 2026: yes, if the netcode is solid by the vertical slice | 30 Jun 2027 | Zach |
+| 7 | ~~Co-op group runs: does the group debt scale, and can a run continue when friends are missing?~~ Answered 30 Nov 2026: fixed debt with balanced pay; continues with any friends while the host is there | Netcode prototype (Jan 2027) | Zach |
+| 2 | ~~Native Linux build, or Windows build through Proton only?~~ Answered 30 Nov 2026: Windows build through Proton only | Before the first Deck test (Jan 2027) | Zach |
+| 3 | ~~Launch languages?~~ Answered 30 Nov 2026: English + 8 (17) | 30 Apr 2027 | Zach |
+| 8 | ~~Who makes the art and the audio?~~ Answered 30 Nov 2026: hybrid (19.6) | 31 Jan 2027 | Zach |
+| 9 | ~~How did the cook end up in debt?~~ Answered 30 Nov 2026: stole a golden egg (12). The amount is set when the economy is balanced. | 30 Jun 2027 (store page and demo ending) | Zach |
+| 10 | ~~Price?~~ Answered 30 Nov 2026: $14.99 planned, confirmed by 25 Oct 2027 | 25 Oct 2027 | Zach |
 
 ### 21.2 Decision log
 
@@ -1353,6 +1353,13 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | 30 Nov 2026 | Giant chase: a giant at peak hunger chases a cook around the inn, and cooks parkour away from its grabs. The chase lasts until it catches a cook or food is served to its platter. Updates 4.6, 5.3 and 6. | Zach. Turns the fail state into a movement showcase (pillars 3 and 4). |
 | 30 Nov 2026 | Mechanics: no combat; contraptions swap food rather than simulate cutting; spilled food turns static; at most about 40 awake ingredient bodies; host-simulated physics in co-op (to confirm); autosave after each shift and purchase, never mid-shift; one solo save plus one per co-op run; stars from total pay | Fits the 3 ms physics budget on the Steam Deck and keeps saves simple |
 | 30 Nov 2026 | Sections 8–23 approved: 5 areas and 22 shifts with a set-piece shift per area (no boss fights); vertical slice is Kitchen shift 3; 6 giant types; control bindings (grapple left trigger, grab right trigger); art, audio and UI direction; $14.99 recommended price with a 10% launch discount; free update after launch, no paid DLC; success targets (7,000+ wishlists, 85%+ reviews) | Completes the GDD; scope cut path is 4 areas and about 18 shifts before cutting quality |
+| 30 Nov 2026 | No native Linux build: the Steam Deck runs the Windows build through Proton | Zach: one build to test |
+| 30 Nov 2026 | 9 launch languages: English, Simplified Chinese, Russian, Spanish (Latin America), Brazilian Portuguese, German, French, Japanese, Korean | Little text (the Goose honks), so localization is cheap and reaches most Steam players |
+| 30 Nov 2026 | Demo includes online co-op if the netcode is solid by the vertical slice | Co-op demos spread among friend groups and streamers in Next Fest |
+| 30 Nov 2026 | Co-op group debt is fixed for every group size, with balanced shift pay; a run continues with any friends while the host is there | The host stores the run; no save syncing between members |
+| 30 Nov 2026 | Art and audio: hybrid. Zach builds the inn kit and props from asset-store bases; contract character artist and composer; library sound effects | Fits one developer and the 8-month schedule |
+| 30 Nov 2026 | Backstory: the cook stole one of the Golden Goose's golden eggs and works off its price | Ties the debt straight to the Goose |
+| 30 Nov 2026 | Planned price $14.99 | Mid-range; fits a 5–7 hour campaign and friend groups buying 4 copies |
 
 ---
 
@@ -1373,6 +1380,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | 1.6 | 30 Nov 2026 | Section 7 approved: system list, the giant chase (parkour away from grabs until caught or served), physics rules and budget, giant and Goose AI, items, save system, and new 7.7 shift scoring. Sections 4.2, 4.6, 4.8, 5.3 and 6 updated for the chase. |
 | 1.7 | 30 Nov 2026 | Sections 8–23 drafted for review: challenges and set pieces, achievements, control bindings, world and 22-shift level list, giant types and writing style, art and audio direction, UI and HUD, accessibility, technical design, price and demo, MoSCoW and content scope, playtests and success metrics, open questions 8–10, glossary |
 | 2.0 | 30 Nov 2026 | Sections 8–23 approved. Every section of the document is now approved; remaining unknowns are tracked as open questions in 21.1. |
+| 2.1 | 30 Nov 2026 | Open questions 2, 3, 6, 7, 8, 9 and 10 answered: Proton only, 9 launch languages, co-op demo if the netcode is ready, fixed group debt, hybrid art and audio, the stolen golden egg, $14.99 planned. Only question 5 (co-op netcode) is left. |
 
 ---
 
