@@ -52,7 +52,66 @@ Valve can change these criteria, so check the current Steamworks "Steam Deck com
 
 **Steam store "Minimum" requirements (Windows PC roughly equal to a Deck, check before publishing):** Windows 10 64-bit, 4-core / 8-thread CPU (Ryzen 3 3100 or Core i3-10100), 8 GB RAM, GTX 1050 Ti / RX 570 (4 GB VRAM).
 
-**Proposed performance budget (not confirmed yet):** under 16.6 ms frame time at 1280×800 on Steam Deck, under 6 GB combined RAM + VRAM, level loads under 10 seconds.
+## Performance budget
+
+Every target is measured **on a Steam Deck at 1280×800, default settings**. A PC at the store's minimum spec must hit the same targets at 1920×1080.
+
+### Top-level targets
+
+| Target | Budget |
+|---|---|
+| Frame rate | **60 FPS**: 16.6 ms per frame, average |
+| Worst frame | Under 33 ms. No hitch longer than two frames during normal play. |
+| RAM | Under 4 GB |
+| VRAM | Under 3 GB |
+| Loading | Under 10 s from launch to main menu, and between levels |
+| Install size | Under 10 GB |
+
+### Frame time split (16.6 ms)
+
+The CPU and GPU work in parallel, so each gets its own 16.6 ms. Plan each to about 13 ms, keeping roughly 20% spare for spikes, background work and the OS.
+
+| CPU work | Budget | Overlay line |
+|---|---|---|
+| Game scripts (`_process`) | 4 ms | Profiler only |
+| Physics (Jolt, 60 ticks/s) | 3 ms | Physics |
+| Rendering setup (culling, draw call submission) | 4 ms | Profiler only |
+| Audio, navigation, other | 2 ms | Profiler only |
+| **Spare** | **3.6 ms** | |
+
+| GPU work (1280×800) | Budget |
+|---|---|
+| Whole frame (geometry, lighting, shadows, post-processing, UI) | 13 ms |
+| **Spare** | **3.6 ms** |
+
+### Per-frame rendering limits (Steam Deck, 1280×800)
+
+| Metric | Limit | Overlay line |
+|---|---|---|
+| Draw calls | 1,500 | Draw calls |
+| Visible primitives (triangles) | 1,000,000 | Primitives |
+| Shadow-casting lights in view | 1 directional + up to 4 omni/spot | – |
+| Active nodes in scene | 10,000 | Nodes |
+
+These are starting estimates for Forward+ on the Deck's GPU. Adjust them once the baseline test scene has been profiled on a real Deck.
+
+### Rendering defaults needed to hit 60 FPS on the Deck
+
+- **Lighting:** use baked lighting (LightmapGI) for static scenes. SDFGI, VoxelGI and volumetric fog are off by default, and offered only as High settings on desktop.
+- **Post-processing:** SSAO, SSIL and SSR are off or Low by default on the Deck.
+- **Shadows:** directional shadow distance kept short, at most 2 cascades on the Deck, and a small shadow atlas.
+- **Resolution scaling:** render at native 1280×800. FSR upscaling (3D render scale about 0.75) is the fallback if a scene goes over budget, not the default.
+- **Textures:** 2048×2048 maximum for hero assets, 1024×1024 for props, VRAM-compressed with mipmaps.
+- **Meshes:** use automatic mesh LOD. Set visibility ranges for small props.
+- **Shader stutter:** test first-time effects (new materials, particles) for compile hitches. They count against the 33 ms worst-frame limit.
+
+### How to measure
+
+- **F3 overlay:** FPS, frame time, physics, RAM, VRAM, draw calls, primitives and nodes, each colored against these budgets (green under 80%, yellow close, red over).
+- **Script time:** Debugger > Profiler in the editor. Godot's "Process" monitor includes the wait for vsync, so the overlay shows it for information only.
+- **RAM:** the overlay only counts Godot's own memory. Check the whole process in Task Manager, or in the Deck's performance overlay.
+- **GPU time:** Debugger > Visual Profiler in the editor.
+- **Loading:** time it on the Deck itself. The 64 GB Deck uses slower eMMC storage, so test on that model if possible.
 
 ## Folder structure
 

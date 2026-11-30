@@ -3,17 +3,34 @@ extends CanvasLayer
 ##
 ## Toggle with the "toggle_debug_overlay" input action (F3, or View/Back on a gamepad).
 ## Only runs in debug builds: exported release builds remove it at startup.
+##
+## Each line is colored against the performance budget in docs/CONVENTIONS.md:
+## green = under 80% of budget, yellow = 80-100%, red = over budget.
 
 const UPDATE_INTERVAL_SEC: float = 0.25
-const TARGET_FPS: float = 60.0
-const FRAME_BUDGET_MS: float = 1000.0 / TARGET_FPS
 const BYTES_PER_MB: float = 1024.0 * 1024.0
 
-const COLOR_OK: Color = Color(0.6, 1.0, 0.6)
-const COLOR_WARN: Color = Color(1.0, 0.85, 0.4)
-const COLOR_OVER: Color = Color(1.0, 0.45, 0.45)
+# Performance budget (Steam Deck, 1280x800). Keep in sync with docs/CONVENTIONS.md.
+const TARGET_FPS: float = 60.0
+const FRAME_BUDGET_MS: float = 1000.0 / TARGET_FPS
+const WORST_FRAME_BUDGET_MS: float = 33.0
+# With vsync on, frames last exactly one screen refresh (16.67 ms at 60 Hz),
+# a hair over the budget. This tolerance stops a steady 60 FPS showing as over.
+const FRAME_TOLERANCE_MS: float = 0.5
+const PHYSICS_BUDGET_MS: float = 3.0
+const RAM_BUDGET_MB: float = 4096.0
+const VRAM_BUDGET_MB: float = 3072.0
+const DRAW_CALL_BUDGET: float = 1500.0
+const PRIMITIVE_BUDGET: float = 1_000_000.0
+const NODE_BUDGET: float = 10_000.0
 
-var _label: Label
+const WARN_RATIO: float = 0.8
+const COLOR_OK: String = "#99ff99"
+const COLOR_WARN: String = "#ffd966"
+const COLOR_OVER: String = "#ff7373"
+const COLOR_INFO: String = "#dddddd"
+
+var _text: RichTextLabel
 var _last_ticks_usec: int = 0
 var _elapsed_sec: float = 0.0
 var _frame_ms_sum: float = 0.0
@@ -72,45 +89,83 @@ func _build_ui() -> void:
 	panel.add_theme_stylebox_override("panel", style)
 	add_child(panel)
 
-	_label = Label.new()
-	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_text = RichTextLabel.new()
+	_text.bbcode_enabled = true
+	_text.fit_content = true
+	_text.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_text.scroll_active = false
+	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# Large enough to read on the Steam Deck's 7-inch screen.
-	_label.add_theme_font_size_override("font_size", 22)
-	_label.add_theme_constant_override("outline_size", 4)
-	_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	panel.add_child(_label)
+	_text.add_theme_font_size_override("normal_font_size", 22)
+	_text.add_theme_constant_override("outline_size", 4)
+	_text.add_theme_color_override("font_outline_color", Color.BLACK)
+	panel.add_child(_text)
 
 
 func _refresh_text() -> void:
 	var avg_ms: float = _frame_ms_sum / maxi(_frame_count, 1)
 	var fps: float = Performance.get_monitor(Performance.TIME_FPS)
+	# TIME_PROCESS covers the whole frame including the wait for vsync,
+	# so it is shown for information only. Measure script cost in Debugger > Profiler.
 	var process_ms: float = Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 	var physics_ms: float = Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
 	var ram_mb: float = Performance.get_monitor(Performance.MEMORY_STATIC) / BYTES_PER_MB
 	var vram_mb: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / BYTES_PER_MB
-	var draw_calls: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
-	var objects: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
-	var primitives: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
-	var nodes: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
-	var screen: Vector2i = get_viewport().get_window().size
+	var draw_calls: float = Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	var objects: float = Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)
+	var primitives: float = Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
+	var nodes: float = Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
+	var window: Vector2i = get_viewport().get_window().size
+
+	var frame_color: String = _frame_color(avg_ms, _frame_ms_worst)
 
 	var lines: PackedStringArray = [
-		"FPS: %d   (target %d)" % [roundi(fps), int(TARGET_FPS)],
-		"Frame: %.1f ms avg / %.1f ms worst   (budget %.1f ms)" % [avg_ms, _frame_ms_worst, FRAME_BUDGET_MS],
-		"Script: %.1f ms   Physics: %.1f ms" % [process_ms, physics_ms],
-		"RAM: %.0f MB   VRAM: %.0f MB" % [ram_mb, vram_mb],
-		"Draw calls: %d   Objects: %d" % [draw_calls, objects],
-		"Primitives: %s   Nodes: %d" % [_format_count(primitives), nodes],
-		"Window: %d x %d" % [screen.x, screen.y],
+		_line(frame_color,
+			"FPS: %d   (target %d)" % [roundi(fps), int(TARGET_FPS)]),
+		_line(frame_color,
+			"Frame: %.1f ms avg / %.1f worst   (budget %.1f / %.0f)"
+			% [avg_ms, _frame_ms_worst, FRAME_BUDGET_MS, WORST_FRAME_BUDGET_MS]),
+		_line(COLOR_INFO,
+			"Process (whole frame): %.1f ms" % process_ms),
+		_line(_budget_color(physics_ms, PHYSICS_BUDGET_MS),
+			"Physics: %.1f / %.0f ms" % [physics_ms, PHYSICS_BUDGET_MS]),
+		_line(_budget_color(ram_mb, RAM_BUDGET_MB),
+			"RAM (Godot): %.0f / %.0f MB" % [ram_mb, RAM_BUDGET_MB]),
+		_line(_budget_color(vram_mb, VRAM_BUDGET_MB),
+			"VRAM: %.0f / %.0f MB" % [vram_mb, VRAM_BUDGET_MB]),
+		_line(_budget_color(draw_calls, DRAW_CALL_BUDGET),
+			"Draw calls: %d / %d" % [int(draw_calls), int(DRAW_CALL_BUDGET)]),
+		_line(_budget_color(primitives, PRIMITIVE_BUDGET),
+			"Primitives: %s / %s" % [_format_count(primitives), _format_count(PRIMITIVE_BUDGET)]),
+		_line(_budget_color(nodes, NODE_BUDGET),
+			"Nodes: %s / %s" % [_format_count(nodes), _format_count(NODE_BUDGET)]),
+		_line(COLOR_INFO,
+			"Objects: %d   Window: %d x %d" % [int(objects), window.x, window.y]),
 	]
-	_label.text = "\n".join(lines)
+	_text.text = "\n".join(lines)
 
-	if avg_ms > FRAME_BUDGET_MS:
-		_label.add_theme_color_override("font_color", COLOR_OVER)
-	elif _frame_ms_worst > FRAME_BUDGET_MS:
-		_label.add_theme_color_override("font_color", COLOR_WARN)
-	else:
-		_label.add_theme_color_override("font_color", COLOR_OK)
+
+func _budget_color(value: float, budget: float) -> String:
+	if value > budget:
+		return COLOR_OVER
+	if value > budget * WARN_RATIO:
+		return COLOR_WARN
+	return COLOR_OK
+
+
+## Red if the average misses the frame budget or any frame is a hitch,
+## yellow if only some frames went over, green otherwise.
+func _frame_color(avg_ms: float, worst_ms: float) -> String:
+	var limit_ms: float = FRAME_BUDGET_MS + FRAME_TOLERANCE_MS
+	if avg_ms > limit_ms or worst_ms > WORST_FRAME_BUDGET_MS:
+		return COLOR_OVER
+	if worst_ms > limit_ms:
+		return COLOR_WARN
+	return COLOR_OK
+
+
+func _line(color: String, content: String) -> String:
+	return "[color=%s]%s[/color]" % [color, content]
 
 
 func _reset_samples() -> void:
@@ -120,9 +175,9 @@ func _reset_samples() -> void:
 	_frame_count = 0
 
 
-func _format_count(value: int) -> String:
-	if value >= 1_000_000:
+func _format_count(value: float) -> String:
+	if value >= 1_000_000.0:
 		return "%.1fM" % (value / 1_000_000.0)
-	if value >= 1_000:
+	if value >= 1_000.0:
 		return "%.1fK" % (value / 1_000.0)
-	return str(value)
+	return str(int(value))

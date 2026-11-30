@@ -23,11 +23,11 @@ DebugOverlay="*res://scripts/autoload/debug_overlay.gd"
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=3
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/size/mode.editor_runtime=0
 window/size/window_width_override.editor_runtime=1280
 window/size/window_height_override.editor_runtime=720
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 
