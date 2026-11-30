@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Sections 1–5 approved, plus the economy (9) and story premise (12); other sections TBD |
-| **Version** | 1.4 |
+| **Status** | Sections 1–6 approved, plus the economy (9) and story premise (12); other sections TBD |
+| **Version** | 1.5 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -474,17 +474,65 @@ There is **no health bar**. The cook can't be hurt; the only danger is being gra
 
 ## 6. Abilities
 
+✅ Approved 30 Nov 2026. Interactions marked *(to test)* are ideas for the movement prototype, not commitments.
+
 *Guide: every ability the player (or enemies) can use. Each one should support a pillar and have a clear counter or limit. The "Data" column names the `resources/` file that will hold its tuning values, so balance lives in data rather than code.*
+
+Every verb in 4.1 is an ability, and **all of them are available from the start** (9.1). Upgrades improve them; nothing core is bought or unlocked. The input action names follow the conventions (`snake_case` verbs) and become the Input Map. Every action gets a keyboard/mouse and a gamepad binding (Steam Deck).
+
+**Movement** (pillar 4)
 
 | Ability | Unlocked when | Input action | Effect | Limits (cooldown / cost / charges) | Supports pillar | Data |
 |---|---|---|---|---|---|---|
-| TBD | | | | | | `resources/abilities/….tres` |
+| Move | Start | `move_forward`, `move_back`, `move_left`, `move_right` | Fast run (7 m/s) | Slowed by weight (5.1) | 4 | `resources/abilities/movement.tres` |
+| Look | Start | `look_up`, `look_down`, `look_left`, `look_right` (gamepad); mouse motion | First-person camera | Sensitivity and comfort settings (5.2) | 4 | `resources/abilities/movement.tres` |
+| Sprint | Start | `sprint` | Faster run (10 m/s). Toggle, or always on with auto-sprint | Not while hauling something heavy | 4 | `resources/abilities/movement.tres` |
+| Slide | Start | `slide` | Crouch while sprinting: a burst to about 13 m/s that slows over about 1 s. Faster downhill and on greased floors | Needs sprint speed to start; not while hauling | 4 | `resources/abilities/slide.tres` |
+| Jump / double jump | Start | `jump` | Jump about 1.5 m, plus a second jump of about 1.2 m that can change direction. Jumping out of a slide keeps its speed (slide-hop) | One double jump per airtime, refreshed on landing, wall-running or grappling | 4, 1 | `resources/abilities/jump.tres` |
+| Wall-run | Start | None (automatic when jumping along a wall at speed); `jump` to leave | Run along walls, table legs, shelves and barrels at about 11 m/s | Up to about 1.8 s per wall, with slight downward drift; can't run the same wall twice in a row without landing | 4, 1 | `resources/abilities/wall_run.tres` |
+| Grapple | Start | `grapple` (hold to stay hooked, release to let go) | Fire the meat hook at any surface within about 35 m, then reel in (about 20 m/s) or swing. Hooking a light ingredient yanks it to the cook's hand | **No cooldown, no ammo.** One hook out at a time. Can't move heavy ingredients. Not while hauling | 4, 1 | `resources/abilities/grapple.tres` |
+
+**Cooking** (pillars 1 and 2)
+
+| Ability | Unlocked when | Input action | Effect | Limits (cooldown / cost / charges) | Supports pillar | Data |
+|---|---|---|---|---|---|---|
+| Grab | Start | `grab` (hold) | Grip what the cook is looking at within reach (about 2 m). Small items are lifted; heavy ones are dragged, pushed or rolled by moving | One item at a time. Heavy items: slow walk only (about 2.5 m/s alone, about 4 m/s with teammates) | 1, 2 | `resources/abilities/grab.tres` |
+| Throw | Start | `throw` (hold to charge, release to throw) | Throw a small item along a shown arc, also mid-air, mid-slide or mid-swing. With a heavy item, a hard shove instead | Range set by the charge. Heavy items only travel a few metres unless there is a slope or grease | 1, 2 | `resources/abilities/throw.tres` |
+| Activate | Start | `activate` | Pull a lever, turn a crank or hit a button on a contraption (guillotine, hearth, catapult) | Must be in reach. Each contraption has its own reset time | 2 | `resources/contraptions/….tres` (one per contraption) |
+| Ping | Start | `ping` | Mark an ingredient, contraption, grapple point or giant for teammates; the Goose's chalkboard style marker shows for a few seconds | No limit, but a new ping replaces the cook's last one | 2, 3 | `resources/abilities/ping.tres` |
+
+**Shift boosts and upgrades** (they change the abilities above)
+
+| Ability | Unlocked when | Input action | Effect | Limits (cooldown / cost / charges) | Supports pillar | Data |
+|---|---|---|---|---|---|---|
+| Greased (lard run) | Once per shift, after a lard barrel is smashed in the kitchen (4.1.1) | None (passive) | The whole team's slides are faster and longer, and heavy ingredients slide too | Costs about 30–60 s away from orders; lasts the rest of the shift | 4, 3 | `resources/boosts/lard.tres` |
+| The Goose's upgrades | Bought between shifts (9.1) | None (passive) | Longer hook, quick reel, waxed boots, strong grip, sharper blade / hotter hearth | Cost money that could pay the debt | 4, 1, 2 | `resources/upgrades/….tres` (one per upgrade) |
+
+**Giants** (the only "enemy" ability)
+
+| Ability | Unlocked when | Input action | Effect | Limits (cooldown / cost / charges) | Supports pillar | Data |
+|---|---|---|---|---|---|---|
+| Giant's grab | A giant's hunger peaks (4.6) | AI | The giant reaches in and snatches the nearest cook, who is out for about 10 s. Its hunger resets partway | Clear warning first (the giant's body and the Goose's last call). A cook who is mid-air or behind cover can dodge it (to test). 3 grabs fail the shift | 3 | `resources/giants/….tres` (one per giant type) |
 
 ### 6.1 Ability interactions
 
 *Guide: how abilities combine with each other and with the world. Combinations are often where the depth and the gif-worthy moments come from.*
 
-TBD
+These combinations are where the skill and the clips come from. Each one is tested in the movement prototype; the ones marked *(to test)* are new ideas.
+
+| Combination | What happens | Why it matters |
+|---|---|---|
+| Slide → jump (slide-hop) | Keeps the slide's speed into the air | The core speed skill (pillar 4) |
+| Wall-run → jump → grapple | Chain from wall to wall to hook without touching the floor | Crossing the restaurant without touching the floor (an achievement idea) |
+| Grapple a light ingredient → throw mid-swing | Yank a bread roll to hand, then throw it onto a platter while swinging past | The "one-person delivery" highlight move |
+| Grapple swing → release → double jump | Release at the top of a swing for extra height and distance | Reaching high shelves and rafters |
+| Lard + heavy item | A greased floor lets one cook slide a boulder tomato at speed | Turns the lard run into a hauling tool too |
+| Lard + slide + waxed boots | The longest, fastest slides in the game | Rewards both the boost and the upgrade |
+| Team-haul + ping | One cook pings the target, others grip and haul together | Co-op teamwork without voice chat |
+| Spilled or rejected food | Becomes terrain: jump on it, wall-run along it, or slide into it | Mistakes change the level (pillar 1) |
+| Throw into a contraption | A well-aimed throw lands food straight in the hearth or under the guillotine | Saves the walk; a skill shot |
+| Grapple a lever from range *(to test)* | The hook pulls a contraption's lever from a distance | Faster contraptions without a new verb |
+| Grapple onto a giant's arm or sleeve *(to test)* | Ride the giant's arm as it moves, or escape a grab | Very "scale as an obstacle", but must not become fighting the giants (anti-goal) |
 
 ---
 
@@ -1034,6 +1082,7 @@ TBD
 | 30 Nov 2026 | Co-op changed: the group works toward a unique group debt for that run (its own debt, shared purse and progress), replacing full pay for each cook | Zach |
 | 30 Nov 2026 | Player character: the Cook, unnamed and silent; the giants' world is about 15 times human scale (human 1.75 m, giant about 26 m) | Matches the pitch (boulder-sized tomato, car-sized bread) and gives level design one set of numbers |
 | 30 Nov 2026 | Movement and camera starting values (run 7 m/s, sprint 10 m/s, slide 13 m/s, grapple 35 m, FOV 90°, slider 70–120°); no health bar, only grabs | Starting point for the movement prototype; tuned values replace them |
+| 30 Nov 2026 | Abilities: every verb is available from the start and maps to one Input Map action (wall-run is automatic); upgrades improve abilities but never unlock them; the giant's grab is the only enemy ability | Keeps controls simple (pillar 2) and nothing core behind money. Grappling levers, grappling onto giants and dodging a grab are to be tested in the prototype. |
 
 ---
 
@@ -1050,6 +1099,7 @@ TBD
 | 1.2 | 30 Nov 2026 | Section 3 approved: player profile, six comparable games with Steam data, market positioning, expected price range, draft Steam tags |
 | 1.3 | 30 Nov 2026 | Section 4 approved: Titanfall-style movement and grappling hook, lard-run shift boosts, the Golden Goose as boss with a magic chalkboard, a giant-scale inn with a restaurant, and the debt (pay or upgrade, payments open areas, freedom ending, group debt per co-op run). Pillar 4 added, pillar 2 reworded; Sections 9 and 12 partly filled in. |
 | 1.4 | 30 Nov 2026 | Section 5 approved: the Cook (unnamed, silent, meat-hook grapple), 15× giant scale, starting movement values, first-person camera and comfort options, states with no health bar |
+| 1.5 | 30 Nov 2026 | Section 6 approved: abilities with Input Map action names, limits, pillars and data files; ability interactions, with three ideas marked to test |
 
 ---
 
