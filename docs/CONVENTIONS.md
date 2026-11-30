@@ -106,6 +106,21 @@ These are starting estimates for Forward+ on the Deck's GPU. Adjust them once th
 - **Meshes:** use automatic mesh LOD. Set visibility ranges for small props.
 - **Shader stutter:** test first-time effects (new materials, particles) for compile hitches. They count against the 33 ms worst-frame limit.
 
+### Applied in `project.godot`
+
+| Setting | Value | Why |
+|---|---|---|
+| Directional shadow map size | 2048 (default 4096) | Smaller shadow atlas for the Deck |
+| Omni/spot shadow atlas size | 2048 (default 4096) | Same |
+| SSAO and SSIL quality | Low (default Medium) | Used only if an Environment turns them on |
+| Occlusion culling | On | Takes effect in scenes with a baked OccluderInstance3D |
+| Physics interpolation | On, physics jitter fix 0 (Godot's recommended pairing) | Smooth motion on 60 Hz, 90 Hz and 120 Hz screens with physics at 60 ticks/s |
+
+Set per scene, not in project settings:
+- **Shadow cascades:** at most 2, on each DirectionalLight3D.
+- **SSAO, SSIL, SSR, SDFGI, glow, fog:** in each WorldEnvironment's Environment. They're all off unless a scene turns them on.
+- **Mesh LOD and visibility ranges:** on each mesh or MeshInstance3D.
+
 ### How to measure
 
 - **F3 overlay:** FPS, frame time, physics, RAM, VRAM, draw calls, primitives and nodes, each colored against these budgets (green under 80%, yellow close, red over).
@@ -140,6 +155,34 @@ addons/        Third-party plugins (created when a plugin is installed)
 
 A scene's own script sits next to it (`scenes/characters/player.tscn` + `player.gd`). `scripts/` is only for code shared between many scenes.
 
+## Assets
+
+### Import defaults (set in `project.godot`)
+
+| Asset | Default for new files | Change it when |
+|---|---|---|
+| Textures | VRAM Compressed, mipmaps on, size limit 2048 | **UI images, icons and fonts-as-images:** set them to Lossless with no mipmaps (Import dock > preset "2D"). **Props:** set the size limit to 1024. |
+| Sound effects (`.wav`) | Quite OK Audio compression (Godot's default) | Leave as is. Short and cheap to decode. |
+| Music (`.ogg`) | Streamed, **loop on** | Turn loop off for one-shot stingers. |
+
+### Audio buses (`default_bus_layout.tres`)
+
+| Bus | Use |
+|---|---|
+| Master | Everything goes through here |
+| Music | Background music |
+| SFX | Gameplay sounds |
+| UI | Menu and HUD sounds |
+
+Every AudioStreamPlayer sets its `bus` to Music, SFX or UI, never Master, so each has its own volume slider in the settings menu.
+
+### Git LFS
+
+Binary assets (models, images, audio, fonts, video) are stored with Git LFS. The patterns are in `.gitattributes`. Text files such as `.tscn`, `.tres`, `.gd`, `.import` and `.svg` stay in normal Git.
+- Anyone cloning the repo needs Git LFS installed (`git lfs install`), or the asset files come down as small pointer files.
+- GitHub limits free LFS storage and bandwidth. Check the repo's usage under Settings > Billing as assets grow.
+- Add a pattern to `.gitattributes` **before** committing a new kind of binary file. Files committed before the pattern existed stay in normal Git.
+
 ## Naming
 
 | Thing | Style | Example |
@@ -154,7 +197,8 @@ A scene's own script sits next to it (`scenes/characters/player.tscn` + `player.
 
 ## Code
 
-- Use static typing everywhere (`var speed: float = 5.0`, `func foo() -> void`). Typed GDScript runs faster and catches errors earlier.
+- Use static typing everywhere (`var speed: float = 5.0`, `func foo() -> void`). Typed GDScript runs faster and catches errors earlier. The editor warns on untyped declarations and unsafe property access, method calls, casts and arguments. Fix the warnings rather than ignoring them. `:=` type inference is allowed.
+- Move physics bodies and anything they carry in `_physics_process`, so physics interpolation can smooth them. When teleporting a node (respawn, level start), call `reset_physics_interpolation()` on it afterwards, or it visibly slides to the new spot. A camera that follows the player updates in `_process`, reading the player's `get_global_transform_interpolated()`.
 - Never hard-code keys. Read input through Input Map actions.
 - Keep autoloads small and focused.
 - Write saves and settings only under `user://` so Steam Cloud can sync them. Never write into the install folder.
