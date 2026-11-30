@@ -8,7 +8,7 @@
 | Engine | Godot 4.7 |
 | Platform | Windows PC, plus Steam Deck |
 | Storefront | Steam (aiming for Steam Deck Verified) |
-| Steam integration | GodotSteam (planned): achievements, Steam Cloud saves, Steam Input, Rich Presence |
+| Steam integration | GodotSteam 4.24 GDExtension (Steamworks SDK 1.65) in `addons/godotsteam`, started by the `SteamManager` autoload. Launch features: achievements, Steam Cloud saves, Steam Input, Rich Presence. See [Steam integration](#steam-integration). |
 | Test hardware | Own Steam Deck: every milestone build is tested on it |
 | Renderer | Forward+ (Direct3D 12 on Windows) |
 | Physics | Jolt Physics |
@@ -194,6 +194,17 @@ Binary assets (models, images, audio, fonts, video) are stored with Git LFS. The
 | Constants and enum values | `CONSTANT_CASE` | `const MAX_SPEED := 10.0` |
 | Signals | past-tense `snake_case` | `signal health_changed` |
 | Input actions | `snake_case` verbs | `move_forward`, `jump` |
+
+## Steam integration
+
+- **Plugin:** GodotSteam GDExtension 4.24, from the official releases at codeberg.org/godotsteam/godotsteam. Only the Windows 64-bit and Linux 64-bit libraries are installed (`godotsteam.gdextension` was trimmed to match). The `.dll`/`.so` files are stored in Git LFS.
+- **Startup:** the `SteamManager` autoload (`scripts/autoload/steam_manager.gd`) starts Steam. If Steam isn't running, it prints a message and the game carries on with Steam features off. Code that needs Steam checks `SteamManager.is_available`.
+- **App ID:** `SteamManager.APP_ID` is **480** (Valve's public "Spacewar" test app) until Bite Sized has its own app ID. Change it in one place when the Steamworks app is created. While on 480, your Steam profile shows "Spacewar" while the game runs.
+- **Steam must be running** on the PC for Steam features to work, including when running from the editor.
+- **Release builds** started outside Steam relaunch through Steam (`restartAppIfNecessary`). This is off for debug builds and the test ID.
+- **Use the wrappers**, not `Steam.*` calls scattered around the code: `unlock_achievement()`, `set_rich_presence()`, `clear_rich_presence()`, and the `overlay_toggled` signal, which the game should pause on.
+- **Steam Deck:** `SteamManager.is_on_steam_deck` (read from the `SteamDeck` environment variable that Steam sets) can pick Deck-friendly default settings.
+- **Updating GodotSteam:** download the new GDExtension zip, replace the `win64`/`linux64` folders and re-check `godotsteam.gdextension`. Open the editor once so it registers the extension. Leave the plugin's optional "Updater" editor plugin off, so updates stay a deliberate, committed change.
 
 ## Code
 

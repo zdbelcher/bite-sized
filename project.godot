@@ -16,6 +16,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+SteamManager="*res://scripts/autoload/steam_manager.gd"
 DebugOverlay="*res://scripts/autoload/debug_overlay.gd"
 
 [display]
