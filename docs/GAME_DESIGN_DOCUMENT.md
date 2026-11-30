@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Concept approved (Section 1); later sections TBD |
-| **Version** | 1.0 |
+| **Status** | Concept and vision approved (Sections 1–2); later sections TBD |
+| **Version** | 1.1 |
 | **Last updated** | 30 November 2026 |
 | **Owner** | Zach |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
@@ -96,7 +96,7 @@ Bite Sized is a frantic, storybook cooking game where you play as an ordinary-si
 
 *Guide: one paragraph describing the fantasy and the feeling of the game. What does the player get to be or do that they can't elsewhere?*
 
-TBD
+✅ You are the smallest thing in the room, and the giants' dinner depends on you. Deep in a storybook world where giants rule, a human cook keeps a kitchen built for colossal appetites running: ingredients the size of boulders, knives like drawbridges, ovens you could walk into. Every dish is a feat of hauling, shoving and launching, done with your own two hands in first person while a hungry giant looms overhead, banging the table and watching. The fantasy is being the underdog who pulls off the impossible: a feast-sized meal served just in time, by someone barely taller than the plate. The feeling is a mix of panic and pride, with plenty of laughs when a runaway cheese wheel flattens a teammate.
 
 ### 2.2 Design pillars
 
@@ -118,18 +118,20 @@ How the other decisions fit the pillars:
 
 *Guide: the emotions and experiences the game should create, written from the player's side. These are the "aesthetics" in the MDA framework (Mechanics → Dynamics → Aesthetics). Decide these first, then design the mechanics to produce them. Rank the most important ones.*
 
-| Experience (MDA aesthetic) | Wanted? | How the game delivers it |
-|---|---|---|
-| **Sensation**: game as sense-pleasure (feel, juice, visuals, sound) | TBD | |
-| **Fantasy**: game as make-believe | TBD | |
-| **Narrative**: game as drama | TBD | |
-| **Challenge**: game as obstacle course / mastery | TBD | |
-| **Fellowship**: game as social framework | TBD | |
-| **Discovery**: game as uncharted territory | TBD | |
-| **Expression**: game as self-discovery / creativity | TBD | |
-| **Submission**: game as relaxing pastime | TBD | |
+✅ Approved 30 Nov 2026. Ranked: 1 matters most.
 
-**One-sentence player experience goal:** *"The player should feel ______ when ______."* TBD
+| Rank | Experience (MDA aesthetic) | Wanted? | How the game delivers it |
+|---|---|---|---|
+| 1 | **Challenge**: game as obstacle course / mastery | **Core** | Timed shifts, several hungry giants at once, star scores to chase. Mastery is learning to move heavy things efficiently and use contraptions well. |
+| 2 | **Sensation**: game as sense-pleasure | **Core** | The weight and momentum of giant ingredients, the thunk of the guillotine, the roar of the hearth, giants shaking the room. Strong feedback ("juice") on every push, throw and lever. |
+| 3 | **Fellowship**: game as social framework | **Core** | Online co-op: team lifts, shouted plans, accidents caused by friends. Built to be fun to watch on streams. |
+| 4 | **Fantasy**: game as make-believe | **Strong** | Being a tiny human in a giant's kitchen, shown through first-person scale. |
+| 5 | **Narrative**: game as drama | **Light** | Storybook framing between kitchens: who the giants are, and why a human cooks for them. No dialogue during shifts. |
+| 6 | **Discovery**: game as uncharted territory | **Light** | Each new kitchen reveals a new contraption or giant to learn. |
+| – | **Expression**: game as self-discovery | Not a goal | Players improvise physics solutions, but there's no customisation or building. |
+| – | **Submission**: game as relaxing pastime | **No** | The game is frantic by design. Difficulty options can soften it, but it's never meant to be relaxing. |
+
+✅ **One-sentence player experience goal:** *"The player should feel the panic and triumph of a tiny cook barely keeping a giant fed, when a half-dropped, feast-sized dish lands on the table just as the giant's patience snaps."*
 
 ### 2.4 Unique selling points
 
@@ -145,7 +147,17 @@ How the other decisions fit the pillars:
 
 *Guide: anti-goals. Listing what's out of scope protects the schedule.*
 
-- TBD (e.g. "Not an open world", "No multiplayer", "No crafting system")
+✅ Approved 30 Nov 2026. Each one protects the November 2027 launch.
+
+- **Not a cooking simulator.** No real recipes, measuring or slow prep. Cooking is hauling, processing and serving.
+- **No inventory, crafting or menus during a shift.** Everything happens with your hands, in the world (pillars 1 and 2).
+- **Not horror.** No gore and no jump scares. Dread comes from the giants' presence, not shocks (pillar 3).
+- **No fighting the giants.** The cook can't attack or defeat them. The only way to win is to feed them.
+- **Not open world.** Kitchens are picked from a storybook map menu, and there's no exploring between shifts.
+- **No procedurally generated kitchens.** Every kitchen is handcrafted.
+- **No online play with strangers at launch.** Co-op is with friends through Steam invites. No public matchmaking, no PvP.
+- **No local split-screen.** First-person co-op is online only. Steam Remote Play Together can cover couch play.
+- **No live service.** No microtransactions, battle pass or always-online requirement. Solo play works offline.
 
 ---
 
@@ -820,6 +832,7 @@ TBD
 | 30 Nov 2026 | Level-based shifts with star scores | Proven structure for the genre; easy to cut a demo from |
 | 30 Nov 2026 | Dark fairy-tale tone, bloodless | Distinctive mood that fits the "you're on the menu" threat |
 | 30 Nov 2026 | Pillars: Scale as an Obstacle; Simple Controls, Physical Comedy; The Pressure is On | Zach's rewrite. Every feature must support at least one. |
+| 30 Nov 2026 | Anti-goals: no fighting giants, co-op with friends only (no public matchmaking or PvP), no local split-screen, no live service, solo works offline | Protects the launch date and cuts netcode and moderation work |
 
 ---
 
@@ -832,6 +845,7 @@ TBD
 | 0.3 | 30 Nov 2026 | Approved: X meets Y, genre, core loop, USPs, audience, session and game length, store co-op line and short description. Pillars and art style still in review. |
 | 0.4 | 30 Nov 2026 | Design pillars replaced with Zach's: Scale as an Obstacle; Simple Controls, Physical Comedy; The Pressure is On |
 | 1.0 | 30 Nov 2026 | Concept approved: every Section 1 field confirmed, including the art style and the pillars' "does NOT mean" column |
+| 1.1 | 30 Nov 2026 | Section 2 approved: high concept, ranked experience goals (MDA), experience goal sentence, anti-goals |
 
 ---
 
