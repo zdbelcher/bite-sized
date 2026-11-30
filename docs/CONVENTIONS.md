@@ -8,7 +8,8 @@
 | Engine | Godot 4.7 |
 | Platform | Windows PC, plus Steam Deck |
 | Storefront | Steam (aiming for Steam Deck Verified) |
-| Steam integration | GodotSteam (planned) |
+| Steam integration | GodotSteam (planned): achievements, Steam Cloud saves, Steam Input, Rich Presence |
+| Test hardware | Own Steam Deck: every milestone build is tested on it |
 | Renderer | Forward+ (Direct3D 12 on Windows) |
 | Physics | Jolt Physics |
 | Art style | Hi-res / smooth |
