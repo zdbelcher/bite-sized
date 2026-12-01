@@ -3,9 +3,11 @@
 | | |
 |---|---|
 | **Status** | All sections approved (30 Nov 2026); one open question left (co-op netcode, 21.1) |
-| **Version** | 2.1 |
-| **Last updated** | 30 November 2026 |
-| **Owner** | Zach |
+| **Version** | 2.2 |
+| **Last updated** | 1 December 2026 |
+| **Studio** | Cinder Moth |
+| **Creator** | Zachary |
+| **Owners** | Zachary and Breanna |
 | **Related docs** | [CONVENTIONS.md](CONVENTIONS.md) (technical rules and performance budget) · [RELEASE_PLAN.md](RELEASE_PLAN.md) (Steam timeline) |
 
 > **How to use this document**
@@ -1360,6 +1362,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | 30 Nov 2026 | Art and audio: hybrid. Zach builds the inn kit and props from asset-store bases; contract character artist and composer; library sound effects | Fits one developer and the 8-month schedule |
 | 30 Nov 2026 | Backstory: the cook stole one of the Golden Goose's golden eggs and works off its price | Ties the debt straight to the Goose |
 | 30 Nov 2026 | Planned price $14.99 | Mid-range; fits a 5–7 hour campaign and friend groups buying 4 copies |
+| 1 Dec 2026 | The GDD names the studio as Cinder Moth; Zachary is the creator; Zachary and Breanna own the document | Zachary |
 
 ---
 
@@ -1381,6 +1384,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | 1.7 | 30 Nov 2026 | Sections 8–23 drafted for review: challenges and set pieces, achievements, control bindings, world and 22-shift level list, giant types and writing style, art and audio direction, UI and HUD, accessibility, technical design, price and demo, MoSCoW and content scope, playtests and success metrics, open questions 8–10, glossary |
 | 2.0 | 30 Nov 2026 | Sections 8–23 approved. Every section of the document is now approved; remaining unknowns are tracked as open questions in 21.1. |
 | 2.1 | 30 Nov 2026 | Open questions 2, 3, 6, 7, 8, 9 and 10 answered: Proton only, 9 launch languages, co-op demo if the netcode is ready, fixed group debt, hybrid art and audio, the stolen golden egg, $14.99 planned. Only question 5 (co-op netcode) is left. |
+| 2.2 | 1 Dec 2026 | Document details: studio shown as Cinder Moth, new Creator field (Zachary), owners set to Zachary and Breanna |
 
 ---
 
