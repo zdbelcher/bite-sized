@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/greybox.gdshader" id="1_7pnce"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7pnce")
+shader_parameter/albedo = Color(0.45, 0.72, 0.32, 1)
+shader_parameter/line_color = null
+shader_parameter/cell_size = null
+shader_parameter/major_every = null
+shader_parameter/line_width = null
+shader_parameter/roughness = null

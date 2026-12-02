@@ -146,6 +146,7 @@ scenes/        .tscn scenes
   props/       Reusable world objects
   ui/          Menus, HUD
 scripts/       Shared .gd scripts
+  abilities/   Ability data classes (MovementStats, SlideStats, …); their .tres files live in resources/abilities/
   autoload/    Global singletons (GameManager, etc.)
   components/  Reusable behaviour scripts
 resources/     Custom data resources (.tres) such as stats and ability definitions
@@ -194,6 +195,25 @@ Binary assets (models, images, audio, fonts, video) are stored with Git LFS. The
 | Constants and enum values | `CONSTANT_CASE` | `const MAX_SPEED := 10.0` |
 | Signals | past-tense `snake_case` | `signal health_changed` |
 | Input actions | `snake_case` verbs | `move_forward`, `jump` |
+
+## Physics and render layers
+
+Named in Project Settings > Layer Names. Use these; don't reuse a layer for something else.
+
+| 3D physics layer | Name | Used by |
+|---|---|---|
+| 1 | `world` | Floors, walls, furniture, static level geometry |
+| 2 | `player` | The cooks |
+| 3 | `food` | Ingredients, including giant food used as terrain. Light ones are in the `light_food` group so the grapple yanks them. |
+| 4 | `contraption` | Levers, guillotine, hearth, catapult |
+| 5 | `giant` | Giant bodies (grapple-able, never fought) |
+| 6 | `giant_grab` | Areas for a giant's grab during a chase |
+
+| 3D render layer | Name | Used by |
+|---|---|---|
+| 1 | `world` | Everything by default |
+| 2 | `view_model` | The cook's own first-person hands and hook |
+| 3 | `player_body` | A cook's full body, hidden from that cook's own camera and shown to others |
 
 ## Steam integration
 
