@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqaad5s5pdgo1"
-path="res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+uid="uid://ds75wk15gl16h"
+path="res://.godot/imported/hud_pay_coin.svg-844afca163a59193ea2ef077815d7d7b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icon.svg"
-dest_files=["res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"]
+source_file="res://assets/placeholder/ui/hud_pay_coin.svg"
+dest_files=["res://.godot/imported/hud_pay_coin.svg-844afca163a59193ea2ef077815d7d7b.ctex"]
 
 [params]
 
@@ -36,7 +36,7 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1
 svg/scale=1.0
 editor/scale_with_editor_scale=false

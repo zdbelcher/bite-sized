@@ -166,6 +166,14 @@ A scene's own script sits next to it (`scenes/characters/player.tscn` + `player.
 | Sound effects (`.wav`) | Quite OK Audio compression (Godot's default) | Leave as is. Short and cheap to decode. |
 | Music (`.ogg`) | Streamed, **loop on** | Turn loop off for one-shot stingers. |
 
+### Placeholder art
+
+Temporary art lives **only** in `assets/placeholder/`, so nothing in that folder may ship.
+- Every placeholder file has an open GitHub issue labelled `placeholder-art`, to replace and then delete it before release. Check the label is empty before the demo and the release build.
+- Add a new placeholder there, with its own `placeholder-art` issue, never in `assets/textures/` or elsewhere.
+- The SVGs, the app icon (`icon.svg`, `icon.png`, `icon.ico`) and the boot splash are made by `assets/placeholder/generate_placeholder_art.gd`. Edit a design there and rerun it with the command at the top of the file.
+- The app icon and boot splash are set in `project.godot` (`config/icon`, `config/windows_native_icon`, `boot_splash/image`) and in the Windows export preset (`application/icon`). Point them at the final art when it replaces the placeholders.
+
 ### Audio buses (`default_bus_layout.tres`)
 
 | Bus | Use |
