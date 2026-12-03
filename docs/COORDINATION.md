@@ -13,7 +13,7 @@ This file is kept by the Coordinator session. It records which session owns what
 | Steamdeck Loop | Steam Deck testing over SSH and the Devkit Client | Idle. Found the D3D12-under-Proton crash; Vulkan works. Owns the re-test. |
 | Placeholder Loop | Placeholder art and the `placeholder-art` issues | Idle. Art and issues #1–#11 done (`1e0af5f`). |
 | Steam Business Loop | Linking Steamworks: steamcmd uploads, Web API, partner site | Waiting on the user to choose where to start. |
-| GitHub App Tracker Project | Task Strip desktop app (`D:\Game Dev\task-strip`, not in git) | Built. Waiting on the user to try its controls. |
+| GitHub App Tracker Project | Task Strip desktop app (`D:\Game Dev\task-strip`, not in git) | Built. Waiting on the user to try its controls. Session archived on 3 Dec, so the daily review skips it. |
 
 ## Open items
 
@@ -32,8 +32,8 @@ This file is kept by the Coordinator session. It records which session owns what
 | Regenerate the GDD PDF | Main Loop | `docs/GAME_DESIGN_DOCUMENT.pdf` is still v2.2; the GDD is v2.3. When the user asks. |
 | Studio web domain and handle in board notes | User | Main Loop offered to add cindermoth.com and the CinderMoth handle to the board notes; no answer yet. |
 | Task Strip: test ✓, drag, resize, click the title, hidden × | User | ✓ really sets the shown task to Done on the board. Test it on a throwaway item. |
-| Add the `PROJECT_TOKEN` repo secret | User | The Behind Schedule workflow fails until it exists: a classic personal access token with the `project` scope. |
-| Partner account start date doesn't match the plan | User, then Main Loop | The board item "Steam: Create Steamworks partner account and pay the app fee" starts 3 Dec 2026, but the plan is to sign up on 15 Dec. The Behind Schedule check will flag it tomorrow unless it's re-dated or moved to In Progress. "Studio: Check that the Cinder Moth name is free" also starts 3 Dec. |
+| Add the `PROJECT_TOKEN` repo secret | User | The Behind Schedule workflow fails until it exists: a classic personal access token with the `project` scope only. Still missing at the 3 Dec daily review, and the workflow hasn't run yet. Main Loop is waiting to trigger a test run. |
+| Partner account start date doesn't match the plan | User, then Main Loop | The board item "Steam: Create Steamworks partner account and pay the app fee" starts 3 Dec 2026, but the plan is to sign up on 15 Dec. The Behind Schedule check will flag it tomorrow unless it's re-dated or moved to In Progress. "Studio: Check that the Cinder Moth name is free" also starts 3 Dec. Both still unchanged at the 3 Dec daily review. |
 
 ## Notes for whoever picks up the HUD
 
@@ -54,3 +54,4 @@ This file is kept by the Coordinator session. It records which session owns what
 
 - **3 Dec 2026:** First review. Committed the Vulkan and GDD v2.3 changes and pushed `main`. Added issues #1–#11 and a "Build the HUD" item to the board. Added `CLAUDE.md` and this file. Every session confirmed and reported missing items, which are now added above.
 - **3 Dec 2026 (later):** Added three board items (build-only Steam account, replace app ID 480, native Linux decision). Recorded Main Loop's board dates and Behind Schedule workflow.
+- **3 Dec 2026 (daily review):** No new work since the last review. Repo is clean and matches `origin/main`. No new sessions or issues. `PROJECT_TOKEN` is still missing and the two 3 Dec board dates are still unchanged.
