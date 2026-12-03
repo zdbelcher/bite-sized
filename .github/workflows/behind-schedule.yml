@@ -1,0 +1,33 @@
+name: Behind schedule check
+
+# Every morning, moves board tasks that missed their Start date into the
+# Behind Schedule column, and moves re-dated ones back to Todo.
+# See .github/scripts/behind-schedule.ps1 for the rules.
+
+on:
+  schedule:
+    - cron: '0 11 * * *' # 11:00 UTC, early morning in the US
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list what would move
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move late tasks
+        shell: pwsh
+        env:
+          # Classic personal access token with the "project" scope, saved as a repo secret.
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if (-not $env:GH_TOKEN) { throw 'Add a PROJECT_TOKEN repo secret: a classic personal access token with the project scope.' }
+          ./.github/scripts/behind-schedule.ps1 -DryRun:($env:DRY_RUN -eq 'true')
