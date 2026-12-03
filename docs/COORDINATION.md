@@ -32,6 +32,8 @@ This file is kept by the Coordinator session. It records which session owns what
 | Regenerate the GDD PDF | Main Loop | `docs/GAME_DESIGN_DOCUMENT.pdf` is still v2.2; the GDD is v2.3. When the user asks. |
 | Studio web domain and handle in board notes | User | Main Loop offered to add cindermoth.com and the CinderMoth handle to the board notes; no answer yet. |
 | Task Strip: test ✓, drag, resize, click the title, hidden × | User | ✓ really sets the shown task to Done on the board. Test it on a throwaway item. |
+| Add the `PROJECT_TOKEN` repo secret | User | The Behind Schedule workflow fails until it exists: a classic personal access token with the `project` scope. |
+| Partner account start date doesn't match the plan | User, then Main Loop | The board item "Steam: Create Steamworks partner account and pay the app fee" starts 3 Dec 2026, but the plan is to sign up on 15 Dec. The Behind Schedule check will flag it tomorrow unless it's re-dated or moved to In Progress. "Studio: Check that the Cinder Moth name is free" also starts 3 Dec. |
 
 ## Notes for whoever picks up the HUD
 
@@ -44,9 +46,11 @@ This file is kept by the Coordinator session. It records which session owns what
 - `project.godot`, `export_presets.cfg`, `docs/CONVENTIONS.md`, `docs/GAME_DESIGN_DOCUMENT.md` and the project board are edited by more than one session. Check `git status` before changing them.
 - `export_presets.cfg` must keep its icon, `product_name` "Bite Sized", `company_name` "Cinder Moth" and `file_description`. Check after the Godot editor has been open.
 - The Task Strip reads board fields by name: Status options "In Progress" and "Done", and Priority High/Medium/Low. Don't rename them without updating `task-strip/src-tauri/src/lib.rs`.
+- **Board schedule (added 3 Dec by Main Loop, `e89fc5d`):** every open task has a Start date and a Target date, taken from `RELEASE_PLAN.md`. The workflow `.github/workflows/behind-schedule.yml` runs daily at 11:00 UTC. It moves Todo tasks whose Start date has passed to the new Status "Behind Schedule", and moves them back to Todo when they're re-dated. It never touches In Progress or Done. **When you start a board task, set it to In Progress**; when you add a board item, give it both dates.
 - All sessions share one GitHub API budget. The Task Strip uses about 360 of the 5,000 GraphQL points an hour.
 - Toolchains: Rust in `D:\DevTools\cargo` and `D:\DevTools\rustup`, MSVC Build Tools in `D:\DevTools\VSBuildTools`. `RUSTUP_HOME`, `CARGO_HOME` and the user PATH point there.
 
 ## Review log
 
 - **3 Dec 2026:** First review. Committed the Vulkan and GDD v2.3 changes and pushed `main`. Added issues #1–#11 and a "Build the HUD" item to the board. Added `CLAUDE.md` and this file. Every session confirmed and reported missing items, which are now added above.
+- **3 Dec 2026 (later):** Added three board items (build-only Steam account, replace app ID 480, native Linux decision). Recorded Main Loop's board dates and Behind Schedule workflow.
