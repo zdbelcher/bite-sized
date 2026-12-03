@@ -24,10 +24,10 @@ This file is kept by the Coordinator session. It records which session owns what
 | Release check of the Windows export | User, then Main Loop | Board: "Create Windows export preset and test a build" (In Progress). Confirm the release build launches fullscreen at native resolution with no console window. Do it with the Vulkan re-export. |
 | Choose the first Steamworks link | User, then Steam Business Loop | If steamcmd: use the board item "Steam: Set up SteamPipe build uploads". |
 | Steamworks account plan | User, Steam Business Loop | Sign up as an individual on 15 Dec 2026. Move the account to Cinder Moth LLC by 31 Jan 2027, before the store page goes live on 15 Jun 2027. `RELEASE_PLAN.md` only says "Dec 2026" and doesn't mention the move. The board has "Steam: Move the Steamworks account to Cinder Moth"; it depends on the LLC, EIN and bank account items. |
-| Create a build-only Steam account for steamcmd | User | Valve recommends a separate account with upload permission only. The SteamPipe item depends on it. Not on the board yet. |
-| Replace test app ID 480 | Steam Business Loop | `SteamManager.APP_ID` is still Valve's test ID 480. Swap it once the real App ID exists. |
+| Create a build-only Steam account for steamcmd | User | Valve recommends a separate account with upload permission only. The SteamPipe item depends on it. Board: "Steam: Create a build-only Steam account for steamcmd". |
+| Replace test app ID 480 | Steam Business Loop | `SteamManager.APP_ID` is still Valve's test ID 480. Swap it once the real App ID exists. Board: "Steam: Replace test app ID 480 with the real App ID". |
 | Build the HUD and hook up the placeholder art | Unassigned | See the HUD notes below. |
-| Native Linux export for the Deck | Unassigned (Main Loop or user) | The long-term fix that skips Proton. Needs the Godot 4.7 Linux export templates. The GDD currently says no native Linux build, so this is a decision for the user. Not on the board. |
+| Native Linux export for the Deck | Unassigned (Main Loop or user) | The long-term fix that skips Proton. Needs the Godot 4.7 Linux export templates. The GDD currently says no native Linux build, so this is a decision for the user. Board: "Steam Deck: Decide on a native Linux export". |
 | Steam store art (capsules, library images) | Steam Business Loop | Not covered by placeholder art. Board: "Steam: Create store page art". |
 | Regenerate the GDD PDF | Main Loop | `docs/GAME_DESIGN_DOCUMENT.pdf` is still v2.2; the GDD is v2.3. When the user asks. |
 | Studio web domain and handle in board notes | User | Main Loop offered to add cindermoth.com and the CinderMoth handle to the board notes; no answer yet. |
