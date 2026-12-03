@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Exported builds
+/builds/
+
+# Windows temp files left while a DLL is locked
+~*.TMP

@@ -10,7 +10,7 @@
 | Storefront | Steam (aiming for Steam Deck Verified) |
 | Steam integration | GodotSteam 4.24 GDExtension (Steamworks SDK 1.65) in `addons/godotsteam`, started by the `SteamManager` autoload. Launch features: achievements, Steam Cloud saves, Steam Input, Rich Presence. See [Steam integration](#steam-integration). |
 | Test hardware | Own Steam Deck: every milestone build is tested on it |
-| Renderer | Forward+ (Direct3D 12 on Windows) |
+| Renderer | Forward+ (Vulkan on Windows; Direct3D 12 crashes under Proton on the Steam Deck) |
 | Physics | Jolt Physics |
 | Art style | Hi-res / smooth |
 | Base resolution | 1920×1080, `canvas_items` stretch, `expand` aspect (also fits the Deck's 1280×800, 16:10) |
@@ -34,7 +34,7 @@ What this means for development:
 - **Profile at 1280×800.** Performance on a desktop at 1080p doesn't predict Deck performance.
 - **RAM and VRAM come from the same 16 GB**, so budget them together.
 - **Every action must work on a gamepad**, and UI text must be readable on a 7-inch screen.
-- **Linux build:** ✅ decided 30 Nov 2026: no native Linux build. The Steam Deck runs the Windows build through Proton. Compare the Direct3D 12 and Vulkan drivers under Proton in the first Deck test.
+- **Linux build:** ✅ decided 30 Nov 2026: no native Linux build. The Steam Deck runs the Windows build through Proton. First Deck test (2 Dec 2026): Direct3D 12 crashed under Proton while compiling a built-in shader (SdfgiIntegrateShaderRD), and Vulkan ran, so Windows builds use the Vulkan driver.
 
 ## Steam Deck Verified
 

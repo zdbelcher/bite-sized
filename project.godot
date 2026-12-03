@@ -182,7 +182,7 @@ common/physics_interpolation=true
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
+rendering_device/driver.windows="vulkan"
 lights_and_shadows/directional_shadow/size=2048
 environment/ssao/quality=1
 environment/ssil/quality=1

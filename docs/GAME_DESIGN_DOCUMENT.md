@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Status** | All sections approved (30 Nov 2026); one open question left (co-op netcode, 21.1) |
-| **Version** | 2.2 |
-| **Last updated** | 1 December 2026 |
+| **Version** | 2.3 |
+| **Last updated** | 3 December 2026 |
 | **Studio** | Cinder Moth |
 | **Creator** | Zachary |
 | **Owners** | Zachary and Breanna |
@@ -1114,7 +1114,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | Field | Answer |
 |---|---|
 | Engine | ✅ Godot 4.7 (GDScript, statically typed) |
-| Renderer | ✅ Forward+ (Direct3D 12 on Windows) |
+| Renderer | ✅ Forward+ (Vulkan on Windows; changed from Direct3D 12 on 2 Dec 2026 after the first Deck test) |
 | Physics | ✅ Jolt Physics, 60 ticks/s, physics interpolation on |
 | Platforms | ✅ Windows 64-bit on Steam; Steam Deck Verified. No native Linux build: the Steam Deck and Linux PCs run the Windows build through Proton (✅ decided 30 Nov 2026). |
 | Minimum spec | ✅ Steam Deck (Zen 2 4c/8t, RDNA 2 8 CU, 16 GB shared, 1280×800) |
@@ -1240,7 +1240,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| 60 FPS on the Deck limits visuals | Medium | High | Profile the baseline scene on the Deck in January; follow the rendering defaults. The Deck runs the Windows build through Proton, which translates Direct3D 12 to Vulkan: compare it with the Vulkan driver in that test, and switch the Windows driver to Vulkan if it runs better. |
+| 60 FPS on the Deck limits visuals | Medium | High | Profile the baseline scene on the Deck in January; follow the rendering defaults. The Deck runs the Windows build through Proton. In the first Deck test (2 Dec 2026) Direct3D 12 crashed under Proton and Vulkan ran, so the Windows driver is now Vulkan. Still to do: profile the frame rate. |
 | About 8 months of production is tight for 3D | High | High | Keep scope small; if the vertical slice slips past May, move the launch rather than cutting quality |
 | Online co-op with physics-driven ingredients is hard to sync and test, and adds bugs late | High | High | Build a 2-player netcode prototype (carry and drop a giant ingredient) by end of January 2027. Use GodotSteam lobbies with one player hosting, so no servers. If it isn't solid by the vertical slice, ship solo first and add co-op in a free update. |
 | First-person motion sickness, made worse by fast slide/wall-run/grapple movement | High | Medium | FOV slider, head-bob, camera-shake and motion-blur toggles from the first prototype; playtest with people prone to motion sickness |
@@ -1363,6 +1363,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | 30 Nov 2026 | Backstory: the cook stole one of the Golden Goose's golden eggs and works off its price | Ties the debt straight to the Goose |
 | 30 Nov 2026 | Planned price $14.99 | Mid-range; fits a 5–7 hour campaign and friend groups buying 4 copies |
 | 1 Dec 2026 | The GDD names the studio as Cinder Moth; Zachary is the creator; Zachary and Breanna own the document | Zachary |
+| 2 Dec 2026 | Windows builds use the Vulkan driver instead of Direct3D 12 | First Deck test: Direct3D 12 crashed under Proton while compiling a built-in Godot shader; Vulkan ran |
 
 ---
 
@@ -1385,6 +1386,7 @@ Every prompt can be turned off. Later areas teach their one new idea the same wa
 | 2.0 | 30 Nov 2026 | Sections 8–23 approved. Every section of the document is now approved; remaining unknowns are tracked as open questions in 21.1. |
 | 2.1 | 30 Nov 2026 | Open questions 2, 3, 6, 7, 8, 9 and 10 answered: Proton only, 9 launch languages, co-op demo if the netcode is ready, fixed group debt, hybrid art and audio, the stolen golden egg, $14.99 planned. Only question 5 (co-op netcode) is left. |
 | 2.2 | 1 Dec 2026 | Document details: studio shown as Cinder Moth, new Creator field (Zachary), owners set to Zachary and Breanna |
+| 2.3 | 3 Dec 2026 | First Steam Deck test: Windows renderer changed from Direct3D 12 to Vulkan (Section 17, risk table, decision log) |
 
 ---
 
