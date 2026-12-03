@@ -30,5 +30,4 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if (-not $env:GH_TOKEN) { throw 'Add a PROJECT_TOKEN repo secret: a classic personal access token with the project scope.' }
-          # '@me' (the token's own account) avoids gh's owner-type lookup, which needs more scopes than "project".
-          ./.github/scripts/behind-schedule.ps1 -Owner '@me' -DryRun:($env:DRY_RUN -eq 'true')
+          ./.github/scripts/behind-schedule.ps1 -DryRun:($env:DRY_RUN -eq 'true')
