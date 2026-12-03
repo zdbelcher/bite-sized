@@ -8,7 +8,7 @@ This file is kept by the Coordinator session. It records which session owns what
 
 | Session | Area | Status |
 |---|---|---|
-| Coordinator Session | Reviews the other sessions, fills gaps, keeps this file | Active |
+| Project coordinator | Reviews the other sessions, fills gaps, keeps this file | Active |
 | Main Loop | GDD, conventions, project settings, project board | Idle. Made Vulkan the Windows renderer (committed `f036876`). |
 | Steamdeck Loop | Steam Deck testing over SSH and the Devkit Client | Idle. Found the D3D12-under-Proton crash; Vulkan works. |
 | Placeholder Loop | Placeholder art and the `placeholder-art` issues | Idle. Art and issues #1–#11 done (committed `1e0af5f`). |
