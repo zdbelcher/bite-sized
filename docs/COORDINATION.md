@@ -2,14 +2,15 @@
 
 This file is kept by the Coordinator session. It records which session owns what, open items and handoffs. It is updated at each daily review (noon). Other sessions should read it, and should message the Coordinator rather than edit it.
 
-**Last review:** 3 December 2026
+**Last review:** 4 December 2026
 
 ## Sessions
 
 | Session | Area | Status |
 |---|---|---|
 | Project coordinator | Reviews the other sessions, fills gaps, keeps this file | Active |
-| Main Loop | GDD, conventions, project settings (Input Map, layer names, renderer), movement prototype (`4ee0675`), project board | Idle. Made Vulkan the Windows renderer (`f036876`). |
+| Main Loop | GDD, conventions, project settings (Input Map, layer names, renderer), movement prototype (`4ee0675`), project board, mood board | Idle. Fixed the Behind Schedule workflow (`a4d6410`, `879db3d`). Made the "Bite Sized mood board" Whiteboard artifact on claude.ai (4 Dec); waiting for the user to add images and ask for a review. |
+| OBS Loop | Devlog recording: OBS setup and `docs/DEVLOG_RECORDING.md` | New (3 Dec). OBS set up with a Devlog profile; plugins and NVIDIA noise removal installed. Guide not committed. Waiting on the user (Resolve scripts question). |
 | Steamdeck Loop | Steam Deck testing over SSH and the Devkit Client | Idle. Found the D3D12-under-Proton crash; Vulkan works. Owns the re-test. |
 | Placeholder Loop | Placeholder art and the `placeholder-art` issues | Idle. Art and issues #1–#11 done (`1e0af5f`). |
 | Steam Business Loop | Linking Steamworks: steamcmd uploads, Web API, partner site | Waiting on the user to choose where to start. |
@@ -32,6 +33,12 @@ This file is kept by the Coordinator session. It records which session owns what
 | Regenerate the GDD PDF | Main Loop | `docs/GAME_DESIGN_DOCUMENT.pdf` is still v2.2; the GDD is v2.3. When the user asks. |
 | Studio web domain and handle in board notes | User | Main Loop offered to add cindermoth.com and the CinderMoth handle to the board notes; no answer yet. |
 | Task Strip: test ✓, drag, resize, click the title, hidden × | User | ✓ really sets the shown task to Done on the board. Test it on a throwaway item. |
+| Godot editor dropped the Vulkan driver line again | User | Added 4 Dec. `project.godot` has an uncommitted change that removes `rendering_device/driver.windows="vulkan"`. Checked by the Coordinator: Godot 4.7's default for this setting is `vulkan`, so the editor drops the line because it matches the default, and builds still use Vulkan. It is harmless. The user decides whether to accept the removal or keep the line, which the editor will keep removing. Recheck if the Godot version changes. |
+| Commit the devlog guide | User, then OBS Loop | Added 4 Dec. `docs/DEVLOG_RECORDING.md` is untracked. Commit it when the user approves. |
+| OBS setup left for the user | User | Added 4 Dec. Plug in the BRIO and check 1080p60 MJPEG, add the Source Record filter, run OBS as admin, check the Game scene and mic levels. See section 2 of `DEVLOG_RECORDING.md`. |
+| Game window soft in devlog recordings | User, then Main Loop | Added 4 Dec. OBS Loop found the editor run window is 1280×720 (`window_width_override.editor_runtime`), so OBS stretches it to 1440p. OBS Loop left `project.godot` alone. Main Loop changes it if the user wants. |
+| Resolve scripts for devlogs | User, then OBS Loop | Added 4 Dec. OBS Loop offered "new devlog" and "render for YouTube" scripts once DaVinci Resolve is installed. No answer yet. |
+| Devlog work on the board | User | Added 4 Dec. No board item covers devlog recording; the nearest is "Steam: Capture screenshots and make a trailer". Add one if the user wants it tracked. |
 
 ## Notes for whoever picks up the HUD
 
@@ -54,3 +61,4 @@ This file is kept by the Coordinator session. It records which session owns what
 - **3 Dec 2026 (later):** Added three board items (build-only Steam account, replace app ID 480, native Linux decision). Recorded Main Loop's board dates and Behind Schedule workflow.
 - **3 Dec 2026 (daily review):** No new work since the last review. Repo is clean and matches `origin/main`. No new sessions or issues. `PROJECT_TOKEN` is still missing and the two 3 Dec board dates are still unchanged.
 - **3 Dec 2026 (evening):** The user added `PROJECT_TOKEN`. Moved 17 Studio and Steamworks board items: the business completes 20 Mar 2027 and Steamworks setup follows. Linking Claude Code to Steamworks is on hold until then. Updated `RELEASE_PLAN.md`.
+- **4 Dec 2026 (daily review):** New session: OBS Loop (devlog recording). Main Loop made a mood board Whiteboard. The Godot editor removed the Vulkan driver line from `project.godot` again (uncommitted). `docs/DEVLOG_RECORDING.md` is untracked. Board: 3 In Progress, none Behind Schedule; issues #1–#11 still open. Steamdeck, Placeholder and Steam Business loops had no new work.
