@@ -21,8 +21,9 @@ Valve announces exact Next Fest and seasonal sale dates in Steamworks. Check the
 
 | When | Milestone | What has to be done |
 |---|---|---|
-| **Dec 2026** | Steamworks setup | Partner account, $100 app fee, tax and banking interview. This gives you your real App ID for GodotSteam. |
 | **End Jan 2027** | Pre-production complete | Every pre-production task on the board done: input, autoloads, import defaults, export preset, Git LFS, baseline profiling on Deck. |
+| **20 Mar 2027** | Business complete | Cinder Moth registered as an LLC, with its name check, domain and studio email, EIN and business bank account done. (Moved from Dec 2026 on 3 Dec 2026.) |
+| **20 Mar – May 2027** | Steamworks setup | Starts once the business is complete: partner account and $100 app fee, tax and banking interview, a build-only Steam account, the real App ID in GodotSteam (replacing test ID 480), SteamPipe uploads, then moving the account to Cinder Moth and the developer homepage. Linking Claude Code to Steamworks follows from this. Studio social channels and logo follow in April and May. |
 | **Feb – May 2027** | Vertical slice | One polished, representative level running within the performance budget on the Deck. This is the source for store page art, screenshots and the trailer. |
 | **End May 2027** | Store page ready | Capsule art, at least 5 screenshots, trailer, description, tags and system requirements. Submit the store page for review about 2 weeks before going live. |
 | **Mid-June 2027** | Store page live (Coming Soon) | Wishlists start. Begin devlogs, social posts and the press kit. |
